@@ -44,10 +44,10 @@ button, input {
   max-width: 520px;
   margin: 0 auto;
   min-height: 100dvh;
-  padding: env(safe-area-inset-top) 10px calc(14px + env(safe-area-inset-bottom));
+  padding: env(safe-area-inset-top) 10px calc(16px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 /* Topbar */
@@ -218,7 +218,7 @@ button, input {
 .main {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 /* 1. Hero Verdict Card */
@@ -574,22 +574,29 @@ button, input {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 9px 10px;
+  padding: 11px 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+}
+
+#preflopControls,
+#postflopControls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .ctrl-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .bet-row {
   flex-direction: column;
   align-items: stretch;
-  gap: 5px;
+  gap: 7px;
 }
 
 .ctrl-label-wrap {
@@ -617,7 +624,7 @@ button, input {
 
 .pill-group {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   flex: 1;
   flex-wrap: wrap;
 }
@@ -625,15 +632,15 @@ button, input {
 .scroll-pills {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
+  gap: 5px;
 }
 
 .seg-btn {
   flex: 1;
   min-width: 0;
-  height: 32px;
-  padding: 0 4px;
-  border-radius: 8px;
+  height: 34px;
+  padding: 0 5px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: #cbd5e1;
@@ -654,13 +661,13 @@ button, input {
 .split-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 10px;
 }
 
 .sub-ctrl {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .pill-group.compact {
@@ -717,8 +724,8 @@ button, input {
 .rank-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
-  margin-bottom: 7px;
+  gap: 6px;
+  margin-bottom: 8px;
 }
 
 .rank-btn {
