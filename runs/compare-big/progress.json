@@ -1,0 +1,20 @@
+{
+ "updated": "2026-10-22 08:53:55",
+ "elapsed_s": 307,
+ "target_deals": 1667,
+ "budget_usd": 4.7,
+ "spend_usd_est": 4.0058,
+ "models": {
+  "jev": {
+   "done": 10002,
+   "cost": 1.5453556860000284,
+   "errors": 0
+  },
+  "deepseek": {
+   "done": 10002,
+   "cost": 2.46040767000008,
+   "errors": 0
+  }
+ },
+ "stopped": "all deals done"
+}

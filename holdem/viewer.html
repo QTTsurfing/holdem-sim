@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>德州扑克 · 实时观战</title>
+<style>
+:root{--felt:#0f6b3f;--felt2:#0a4f2e;--gold:#e9c46a}
+*{box-sizing:border-box}
+body{margin:0;background:#101418;color:#e8e8e8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{display:flex;gap:26px;align-items:center;padding:10px 18px;background:#171d23;border-bottom:1px solid #2a323a;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;color:var(--gold)}
+.stat{font-size:14px;color:#aab;white-space:nowrap}.stat b{color:#fff;font-size:16px}
+.pos{color:#5fd38d}.neg{color:#ff6b6b}
+#status{margin-left:auto;font-size:13px;padding:3px 10px;border-radius:10px;background:#2a323a}
+main{display:grid;grid-template-columns:1fr 360px;gap:14px;padding:14px}
+#tablewrap{position:relative;height:660px}
+#table{position:absolute;left:8%;right:8%;top:14%;bottom:14%;border-radius:50%/50%;
+ background:radial-gradient(ellipse at center,var(--felt) 0%,var(--felt2) 75%);border:14px solid #5b3a1e;box-shadow:0 0 0 4px #2b1a0b,inset 0 0 40px #0006}
+#center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+#board{display:flex;gap:6px;justify-content:center;min-height:74px}
+#pot{margin-top:8px;font-size:18px;color:var(--gold);font-weight:600}
+#handno{font-size:12px;color:#cde;opacity:.8;margin-top:4px}
+.card{width:50px;height:72px;border-radius:6px;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:20px;box-shadow:0 2px 4px #0008;line-height:1}
+.card .s{font-size:22px}
+.card.red{color:#d62828}
+.card.back{background:repeating-linear-gradient(45deg,#1d4e89,#1d4e89 5px,#2a62a8 5px,#2a62a8 10px);border:2px solid #fff}
+.card.ph{background:#ffffff10;box-shadow:none;border:1px dashed #ffffff30}
+.seat{position:absolute;width:170px;transform:translate(-50%,-50%);text-align:center}
+.plate{background:#1b2229ee;border:2px solid #3a444e;border-radius:12px;padding:6px 8px;transition:all .2s}
+.seat.hero .plate{border-color:var(--gold)}
+.seat.acting .plate{border-color:#4cc9f0;box-shadow:0 0 18px #4cc9f0}
+.seat.folded{opacity:.38}
+.nm{font-weight:700;font-size:14px}.sty{font-size:11px;color:#9aa}
+.stk{font-size:15px;color:#fff}.tag{display:inline-block;font-size:10px;padding:1px 5px;border-radius:6px;background:#334;margin-left:4px}
+.cards{display:flex;gap:4px;justify-content:center;margin-bottom:4px;min-height:58px}
+.cards .card{width:40px;height:58px;font-size:16px}.cards .card .s{font-size:17px}
+.bet{margin-top:4px;font-size:13px;color:var(--gold);min-height:16px}
+.last{font-size:12px;color:#4cc9f0;min-height:15px}
+.btn{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;color:#000;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #000;transform:translate(-50%,-50%)}
+.win{color:#5fd38d;font-weight:700;font-size:13px}
+aside section{background:#171d23;border:1px solid #2a323a;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+aside h2{font-size:14px;margin:0 0 8px;color:var(--gold)}
+#log div{font-size:12.5px;padding:2px 0;border-bottom:1px solid #222a31}
+.dec{font-size:12.5px;margin-bottom:8px;border-bottom:1px solid #222a31;padding-bottom:6px}
+.bar{display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0}
+.bar span.l{width:92px;color:#bcd}.bar .b{height:10px;background:#4cc9f0;border-radius:3px}
+.bar.sel span.l{color:#fff;font-weight:700}.bar.sel .b{background:var(--gold)}
+</style></head><body>
+<header><h1>♠ 德州扑克 · 实时观战</h1>
+<div class="stat">模型 <b id="heroName">-</b></div>
+<div class="stat">筹码 <b id="heroStack">-</b></div>
+<div class="stat">净输赢 <b id="heroNet">-</b></div>
+<div class="stat">已完成手数 <b id="hands">0</b></div>
+<div class="stat">用时 <b id="elapsed">0:00</b> / <span id="limit">-</span></div>
+<div class="stat">盲注 <b id="blinds">-</b></div>
+<div id="status">连接中…</div></header>
+<main><div id="tablewrap"><div id="table"></div>
+<div id="center"><div id="board"></div><div id="pot">底池 $0</div><div id="handno"></div></div>
+<div id="seats"></div><div class="btn" id="dealer">D</div></div>
+<aside><section><h2>Jev 每次决策的选项概率</h2><div id="decs"><div style="color:#889;font-size:12px">等待第一次决策…</div></div></section>
+<section><h2>最近动作</h2><div id="log"></div></section></aside></main>
+<script>
+const SUIT={s:'♠',h:'♥',d:'♦',c:'♣'};
+const POS=[[50,88],[12,70],[12,30],[50,13],[88,30],[88,70]]; // % of tablewrap, seat 0 = bottom (hero)
+const BTNPOS=[[50,74],[25,66],[25,34],[50,26],[75,34],[75,66]];
+const ACT={fold:'弃牌',check:'过牌',call:'跟注',raise:'加注',small_blind:'小盲',big_blind:'大盲'};
+const STY={LLMPlayer:'LLM',JevPlayer:'Jev 决策模型',TightAggressiveBot:'紧凶机器人',LoosePassiveBot:'松弱跟注站',RandomCallerBot:'随机跟注机器人',ScriptedPlayer:'脚本'};
+function card(c,small){if(!c||c==='??')return `<div class="card back"></div>`;const r=c[0]==='T'?'10':c[0];const s=c[1];
+ return `<div class="card ${s==='h'||s==='d'?'red':''}"><div>${r}</div><div class="s">${SUIT[s]}</div></div>`}
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+let lastAct={};
+function render(d){
+ document.getElementById('heroName').textContent=d.hero.name;
+ document.getElementById('heroStack').textContent='$'+d.hero.stack;
+ const n=document.getElementById('heroNet');n.textContent=(d.hero.net>=0?'+$':'-$')+Math.abs(d.hero.net);n.className=d.hero.net>=0?'pos':'neg';
+ document.getElementById('hands').textContent=d.hands_done;
+ document.getElementById('elapsed').textContent=fmt(d.elapsed_s);
+ document.getElementById('limit').textContent=fmt(d.time_limit_s);
+ document.getElementById('blinds').textContent='$'+d.blinds[0]+'/$'+d.blinds[1];
+ const st=document.getElementById('status');st.textContent=d.status==='finished'?'对局结束 · 报告已生成':(d.to_act!==null&&d.to_act!==undefined?'行动中：'+d.seats[d.to_act].name:'进行中');
+ let b='';for(let i=0;i<5;i++)b+=d.board[i]?card(d.board[i]):'<div class="card ph"></div>';
+ document.getElementById('board').innerHTML=b;
+ document.getElementById('pot').textContent='底池 $'+d.pot;
+ document.getElementById('handno').textContent='第 '+d.hand_id+' 手';
+ if(d.kind==='hand_start')lastAct={};
+ (d.log||[]).forEach(l=>{if(l.hand===d.hand_id)lastAct[l.seat]=l.text});
+ const n6=d.seats.length;let h='';
+ d.seats.forEach(s=>{const vi=(s.seat-d.hero.seat+n6)%n6;const p=POS[vi%6];
+  const cls=['seat',s.is_hero?'hero':'',s.folded?'folded':'',d.to_act===s.seat?'acting':''].join(' ');
+  let win='';if(d.result&&d.result.winnings[s.seat])win=`<div class="win">赢得 $${d.result.winnings[s.seat]}${d.result.hands[s.seat]?' · '+d.result.hands[s.seat]:''}</div>`;
+  else if(d.result&&d.result.hands[s.seat])win=`<div style="font-size:12px;color:#ccc">${d.result.hands[s.seat]}</div>`;
+  h+=`<div class="${cls}" style="left:${p[0]}%;top:${p[1]}%"><div class="cards">${(s.cards||[]).map(c=>card(c)).join('')}</div>
+  <div class="plate"><div class="nm">${s.name}<span class="tag">${s.position}</span>${s.all_in?'<span class="tag" style="background:#a4161a">ALL-IN</span>':''}</div>
+  <div class="sty">${STY[s.style]||s.style}${s.rebuys?' · 补码×'+s.rebuys:''}</div><div class="stk">$${s.stack}</div></div>
+  <div class="bet">${s.bet?'下注 $'+s.bet:''}</div><div class="last">${lastAct[s.seat]||''}</div>${win}</div>`});
+ document.getElementById('seats').innerHTML=h;
+ const bv=(d.button-d.hero.seat+n6)%n6;const bp=BTNPOS[bv%6];const db=document.getElementById('dealer');db.style.left=bp[0]+'%';db.style.top=bp[1]+'%';
+ document.getElementById('log').innerHTML=(d.log||[]).slice().reverse().map(l=>`<div>#${l.hand} ${l.text_full||l.text}</div>`).join('');
+ const decs=d.hero.decisions||[];
+ if(decs.length)document.getElementById('decs').innerHTML=decs.slice().reverse().map(x=>{
+  let bars='';const pr=x.probabilities||{};const keys=Object.keys(pr).sort((a,b)=>pr[b]-pr[a]);
+  keys.forEach(k=>{bars+=`<div class="bar ${k===x.choice?'sel':''}"><span class="l">${k}</span><div class="b" style="width:${Math.max(2,pr[k]*170)}px"></div><span>${(pr[k]*100).toFixed(0)}%</span></div>`});
+  return `<div class="dec"><div>#${x.hand} ${x.street} · ${x.cards} · ${x.board||'-'} → <b>${x.result}</b>${x.confidence!=null?' · 置信度 '+x.confidence:''} · ${x.latency}s${x.error?' · <span class="neg">'+x.error+'</span>':''}</div>${bars}</div>`}).join('');
+}
+function connect(){const es=new EventSource('/events');es.onmessage=e=>render(JSON.parse(e.data));
+ es.onerror=()=>{document.getElementById('status').textContent='连接断开，重连中…'}}
+fetch('/state').then(r=>r.json()).then(d=>{if(d.seats)render(d)}).finally(()=>{if(!location.search.includes('nosse'))connect()});
+</script></body></html>

@@ -1,0 +1,274 @@
+[    1.1s] hand    1  hero    +0  stack $1000
+[    2.5s] hand    2  hero    +0  stack $1000
+[    3.8s] hand    3  hero    +0  stack $1000
+[    7.2s] hand    4  hero   -30  stack $970
+[    7.2s] hand    5  hero    +5  stack $975
+[    8.5s] hand    6  hero    -5  stack $970
+[   10.8s] hand    7  hero   -45  stack $925
+[   13.0s] hand    8  hero  +150  stack $1075
+[   14.5s] hand    9  hero    +0  stack $1075
+[   19.5s] hand   10  hero   -35  stack $1040
+[   20.4s] hand   11  hero   -10  stack $1030
+[   21.9s] hand   12  hero    -5  stack $1025
+[   22.9s] hand   13  hero    +0  stack $1025
+[   25.5s] hand   14  hero   -10  stack $1015
+[   26.3s] hand   15  hero    +0  stack $1015
+[   27.7s] hand   16  hero    +0  stack $1015
+[   28.8s] hand   17  hero   -10  stack $1005
+[   32.8s] hand   18  hero   -10  stack $995
+[   37.8s] hand   19  hero   +50  stack $1045
+[   46.1s] hand   20  hero   +25  stack $1070
+[   47.3s] hand   21  hero    +0  stack $1070
+[   48.7s] hand   22  hero    +0  stack $1070
+[   53.9s] hand   23  hero   -10  stack $1060
+[   59.3s] hand   24  hero   -10  stack $1050
+[   64.2s] hand   25  hero  +405  stack $1455
+[   66.4s] hand   26  hero   -10  stack $1445
+[   69.3s] hand   27  hero   +85  stack $1530
+[   75.1s] hand   28  hero  +615  stack $2145
+[   80.7s] hand   29  hero   -50  stack $2095
+[   84.9s] hand   30  hero   -10  stack $2085
+[   87.2s] hand   31  hero   +35  stack $2120
+[   88.7s] hand   32  hero    +0  stack $2120
+[   90.3s] hand   33  hero    +0  stack $2120
+[   91.8s] hand   34  hero    +0  stack $2120
+[   98.2s] hand   35  hero  -160  stack $1960
+[  101.8s] hand   36  hero   -10  stack $1950
+[  104.7s] hand   37  hero  +303  stack $2253
+[  105.5s] hand   38  hero    +0  stack $2253
+[  106.8s] hand   39  hero    +0  stack $2253
+[  108.0s] hand   40  hero    +0  stack $2253
+[  112.9s] hand   41  hero  +140  stack $2393
+[  117.6s] hand   42  hero   -10  stack $2383
+[  118.8s] hand   43  hero    +0  stack $2383
+[  124.0s] hand   44  hero   +40  stack $2423
+[  125.1s] hand   45  hero    +0  stack $2423
+[  126.3s] hand   46  hero    +0  stack $2423
+[  130.0s] hand   47  hero  +246  stack $2669
+[  134.7s] hand   48  hero   -10  stack $2659
+[  139.9s] hand   49  hero   -10  stack $2649
+[  140.9s] hand   50  hero    +0  stack $2649
+[  142.2s] hand   51  hero    +0  stack $2649
+[  143.3s] hand   52  hero    +0  stack $2649
+[  147.2s] hand   53  hero   -10  stack $2639
+[  149.0s] hand   54  hero    -5  stack $2634
+[  150.2s] hand   55  hero    +0  stack $2634
+[  153.6s] hand   56  hero   -10  stack $2624
+[  159.9s] hand   57  hero   -10  stack $2614
+[  164.1s] hand   58  hero  +166  stack $2780
+[  167.7s] hand   59  hero   -10  stack $2770
+[  172.9s] hand   60  hero  +180  stack $2950
+[  183.3s] hand   61  hero   -30  stack $2920
+[  188.7s] hand   62  hero   -40  stack $2880
+[  191.0s] hand   63  hero   -10  stack $2870
+[  192.0s] hand   64  hero    +0  stack $2870
+[  197.2s] hand   65  hero   -10  stack $2860
+[  202.5s] hand   66  hero   -10  stack $2850
+[  207.4s] hand   67  hero   -37  stack $2813
+[  211.8s] hand   68  hero  +300  stack $3113
+[  217.8s] hand   69  hero   -30  stack $3083
+[  218.9s] hand   70  hero    +0  stack $3083
+[  220.4s] hand   71  hero   -10  stack $3073
+[  223.9s] hand   72  hero   -10  stack $3063
+[  228.9s] hand   73  hero   +35  stack $3098
+[  230.0s] hand   74  hero    +0  stack $3098
+[  234.5s] hand   75  hero  +720  stack $3818
+[  235.9s] hand   76  hero    +0  stack $3818
+[  242.1s] hand   77  hero   -10  stack $3808
+[  247.3s] hand   78  hero  +380  stack $4188
+[  248.4s] hand   79  hero    +0  stack $4188
+[  253.2s] hand   80  hero  +120  stack $4308
+[  258.4s] hand   81  hero  +215  stack $4523
+[  259.8s] hand   82  hero    +0  stack $4523
+[  265.7s] hand   83  hero   -10  stack $4513
+[  270.6s] hand   84  hero   -10  stack $4503
+[  275.3s] hand   85  hero  +980  stack $5483
+[  278.5s] hand   86  hero   +35  stack $5518
+[  279.7s] hand   87  hero    +0  stack $5518
+[  280.8s] hand   88  hero    +0  stack $5518
+[  281.9s] hand   89  hero   -10  stack $5508
+[  289.6s] hand   90  hero   +20  stack $5528
+[  295.3s] hand   91  hero   -10  stack $5518
+[  296.5s] hand   92  hero    +0  stack $5518
+[  297.9s] hand   93  hero    +0  stack $5518
+[  302.1s] hand   94  hero  -350  stack $5168
+[  307.6s] hand   95  hero  +920  stack $6088
+[  308.9s] hand   96  hero    -5  stack $6083
+[  314.6s] hand   97  hero  -205  stack $5878
+[  315.9s] hand   98  hero    +0  stack $5878
+[  321.7s] hand   99  hero   -10  stack $5868
+[  325.4s] hand  100  hero -1076  stack $4792
+[  330.6s] hand  101  hero   -30  stack $4762
+[  336.4s] hand  102  hero   -10  stack $4752
+[  341.1s] hand  103  hero  -115  stack $4637
+[  342.4s] hand  104  hero    +0  stack $4637
+[  343.8s] hand  105  hero    +0  stack $4637
+[  349.6s] hand  106  hero  +787  stack $5424
+[  353.7s] hand  107  hero   -21  stack $5403
+[  358.9s] hand  108  hero   -10  stack $5393
+[  361.6s] hand  109  hero   -45  stack $5348
+[  366.6s] hand  110  hero   -90  stack $5258
+[  371.9s] hand  111  hero +1160  stack $6418
+[  373.2s] hand  112  hero    +0  stack $6418
+[  380.5s] hand  113  hero   -60  stack $6358
+[  381.6s] hand  114  hero    -5  stack $6353
+[  382.6s] hand  115  hero    +0  stack $6353
+[  383.9s] hand  116  hero    +0  stack $6353
+[  385.2s] hand  117  hero    +0  stack $6353
+[  386.1s] hand  118  hero    +0  stack $6353
+[  387.3s] hand  119  hero   -10  stack $6343
+[  392.0s] hand  120  hero   +30  stack $6373
+[  393.3s] hand  121  hero    +0  stack $6373
+[  400.2s] hand  122  hero  +681  stack $7054
+[  406.2s] hand  123  hero   +95  stack $7149
+[  407.4s] hand  124  hero    +0  stack $7149
+[  408.7s] hand  125  hero   -10  stack $7139
+[  414.6s] hand  126  hero   -30  stack $7109
+[  419.8s] hand  127  hero  +105  stack $7214
+[  421.0s] hand  128  hero    +0  stack $7214
+[  422.3s] hand  129  hero    +0  stack $7214
+[  423.3s] hand  130  hero    +0  stack $7214
+[  429.2s] hand  131  hero   -10  stack $7204
+[  430.4s] hand  132  hero    -5  stack $7199
+[  436.2s] hand  133  hero   -45  stack $7154
+[  437.3s] hand  134  hero    +0  stack $7154
+[  444.3s] hand  135  hero   -30  stack $7124
+[  445.7s] hand  136  hero    +0  stack $7124
+[  449.6s] hand  137  hero   -10  stack $7114
+[  453.4s] hand  138  hero   -10  stack $7104
+[  454.5s] hand  139  hero    +0  stack $7104
+[  456.1s] hand  140  hero    +0  stack $7104
+[  462.0s] hand  141  hero  -744  stack $6360
+[  463.0s] hand  142  hero    +0  stack $6360
+[  467.7s] hand  143  hero  +620  stack $6980
+[  469.2s] hand  144  hero    -5  stack $6975
+[  473.9s] hand  145  hero   -82  stack $6893
+[  478.5s] hand  146  hero   -30  stack $6863
+[  482.2s] hand  147  hero  -136  stack $6727
+[  487.5s] hand  148  hero   -30  stack $6697
+[  493.1s] hand  149  hero  +175  stack $6872
+[  495.7s] hand  150  hero   -10  stack $6862
+[  497.3s] hand  151  hero    +0  stack $6862
+[  502.0s] hand  152  hero   -10  stack $6852
+[  503.1s] hand  153  hero    +0  stack $6852
+[  507.2s] hand  154  hero   -30  stack $6822
+[  510.2s] hand  155  hero   -10  stack $6812
+[  514.7s] hand  156  hero   -10  stack $6802
+[  519.6s] hand  157  hero   -32  stack $6770
+[  520.7s] hand  158  hero    +0  stack $6770
+[  522.1s] hand  159  hero    +0  stack $6770
+[  523.6s] hand  160  hero    +0  stack $6770
+[  528.8s] hand  161  hero  -480  stack $6290
+[  529.8s] hand  162  hero    -5  stack $6285
+[  532.3s] hand  163  hero   -10  stack $6275
+[  533.8s] hand  164  hero    +0  stack $6275
+[  534.9s] hand  165  hero    +0  stack $6275
+[  536.2s] hand  166  hero    +0  stack $6275
+[  541.8s] hand  167  hero   -10  stack $6265
+[  545.5s] hand  168  hero   -10  stack $6255
+[  551.0s] hand  169  hero   -70  stack $6185
+[  552.2s] hand  170  hero    +0  stack $6185
+[  553.8s] hand  171  hero    +0  stack $6185
+[  555.3s] hand  172  hero    +0  stack $6185
+[  560.5s] hand  173  hero   -10  stack $6175
+[  566.2s] hand  174  hero  +180  stack $6355
+[  570.7s] hand  175  hero   -10  stack $6345
+[  571.7s] hand  176  hero    +0  stack $6345
+[  575.5s] hand  177  hero   -10  stack $6335
+[  580.5s] hand  178  hero   +33  stack $6368
+[  585.3s] hand  179  hero   -10  stack $6358
+[  586.4s] hand  180  hero    -5  stack $6353
+[  590.7s] hand  181  hero  -148  stack $6205
+[  597.2s] hand  182  hero +1342  stack $7547
+[  598.4s] hand  183  hero    +0  stack $7547
+[  599.8s] hand  184  hero    +0  stack $7547
+[  605.3s] hand  185  hero    +5  stack $7552
+# 德州扑克模拟报告：DeepSeek(替身)
+
+> ⚠️ **本次是替身（stand-in）运行，不是 Jev。** 决策模型：`deepseek:deepseek-flash (stand-in, not Jev)`。接入 Jev 的 API key 后，用 `--backend jev` 重跑即可得到 Jev 的真实结果。
+
+- 运行时间：2026-10-21 23:09:12 → 2026-10-21 23:19:17（Asia/Shanghai，UTC+8）
+- 时间上限：600.0 秒；实际用时 605 秒；结束原因：达到时间上限（当前手打完后停止）
+- 牌桌：6 人桌（6-max），盲注 $5/$10，所有人起始 $1000（虚拟筹码）；对手破产自动补码，模型不补码
+- 随机种子：42（发牌与机器人可复现；LLM 输出本身不确定）
+- 对手：座位1 TAG-1、座位2 跟注站-1、座位3 随机-1、座位4 TAG-2、座位5 跟注站-2
+
+## 结果
+
+| 指标 | 数值 |
+|---|---|
+| 起始筹码 | $1000 |
+| 结束筹码 | $7552 |
+| **净输赢** | **+$6552**（+655.2 BB） |
+| 手数 | 185 |
+| bb/100 | +354.2 |
+| VPIP / PFR | 49.2% / 27.6% |
+| 摊牌率 (WTSD) / 摊牌胜率 | 30.8% / 49.1% |
+| 决策次数 | 469 |
+| 决策延迟 平均 / 中位 / P95 / 最大 | 1.28s / 1.24s / 1.72s / 4.61s |
+| 无效输出（回退为过牌/弃牌） | 0 / 469（0.0%） |
+| Token 用量（输入/输出） | 405,526 / 3,475 |
+| 动作分布 | call 53，check 187，fold 119，raise 110 |
+
+> **方差提醒：** 10 分钟的 LLM 对局只能打几十到一两百手，德州扑克的标准差约为每 100 手 80–100 BB，这么小的样本里一两手大底池就能决定输赢。以上数字只是一次演示，**不能**据此判断模型的真实水平；要有统计意义通常需要数万手。
+
+## 对手情况
+
+| 座位 | 名称 | 结束筹码 | 补码次数 | 净输赢（含补码） |
+|---|---|---|---|---|
+| 1 | TAG-1 | $5254 | 1 | +3254 |
+| 2 | 跟注站-1 | $435 | 0 | -565 |
+| 3 | 随机-1 | $772 | 14 | -14228 |
+| 4 | TAG-2 | $8364 | 1 | +6364 |
+| 5 | 跟注站-2 | $2615 | 3 | -1385 |
+
+## 模型参与的最大底池（Top 5，模型投入超过 1BB）
+
+| 手号 | 底池 | 模型手牌 | 公共牌 | 牌型 | 模型净输赢 |
+|---|---|---|---|---|---|
+| #100 | $2268 | 8s 8d | 8c 6h 7d Qc Ah | 三条（摊牌） | -1076 |
+| #145 | $2254 | 9c Jc | 4d 4s 6s Qd Jd | 两对（摊牌） | -82 |
+| #182 | $1993 | Qc Jc | 2h Tc Jh 7h 7c | 两对（摊牌） | +1342 |
+| #111 | $1935 | Jh Qd | 6c Jc 7s 4h 7h | 两对（摊牌） | +1160 |
+| #141 | $1503 | As 8h | Qd Ad 7d Ac 2h | 三条（摊牌） | -744 |
+
+## 筹码走势
+
+```
+手   0 $ 1000 |
+手   7 $  925 |
+手  14 $ 1015 |
+手  21 $ 1070 |
+手  28 $ 2145 |███████
+手  35 $ 1960 |██████
+手  42 $ 2383 |████████
+手  49 $ 2649 |██████████
+手  56 $ 2624 |██████████
+手  63 $ 2870 |███████████
+手  70 $ 3083 |█████████████
+手  77 $ 3808 |█████████████████
+手  84 $ 4503 |█████████████████████
+手  91 $ 5518 |███████████████████████████
+手  98 $ 5878 |█████████████████████████████
+手 105 $ 4637 |██████████████████████
+手 112 $ 6418 |█████████████████████████████████
+手 119 $ 6343 |████████████████████████████████
+手 126 $ 7109 |█████████████████████████████████████
+手 133 $ 7154 |█████████████████████████████████████
+手 140 $ 7104 |█████████████████████████████████████
+手 147 $ 6727 |███████████████████████████████████
+手 154 $ 6822 |███████████████████████████████████
+手 161 $ 6290 |████████████████████████████████
+手 168 $ 6255 |████████████████████████████████
+手 175 $ 6345 |████████████████████████████████
+手 182 $ 7547 |███████████████████████████████████████
+手 185 $ 7552 |████████████████████████████████████████
+```
+
+## 文件
+
+- `hands.jsonl`：每手牌一行（所有底牌、公共牌、动作、模型原始输出与延迟、底池分配）
+- `meta.json`：运行配置与最终筹码
+
+
+Report: /workspace/holdem-sim/runs/deepseek-standin-600s/report.md

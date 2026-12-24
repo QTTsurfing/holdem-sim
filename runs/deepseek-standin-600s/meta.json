@@ -1,0 +1,39 @@
+{
+  "hero_seat": 0,
+  "hero_label": "DeepSeek(替身)",
+  "backend": "deepseek:deepseek-flash (stand-in, not Jev)",
+  "stand_in": true,
+  "seed": 42,
+  "time_limit_s": 600.0,
+  "elapsed_s": 605.2634332180023,
+  "started_at": "2026-10-21 23:09:12",
+  "ended_at": "2026-10-21 23:19:17",
+  "stop_reason": "达到时间上限（当前手打完后停止）",
+  "n_seats": 6,
+  "small_blind": 5,
+  "big_blind": 10,
+  "starting_stack": 1000,
+  "opponents": {
+    "1": "TAG-1",
+    "2": "跟注站-1",
+    "3": "随机-1",
+    "4": "TAG-2",
+    "5": "跟注站-2"
+  },
+  "final_stacks": {
+    "0": 7552,
+    "1": 5254,
+    "2": 435,
+    "3": 772,
+    "4": 8364,
+    "5": 2615
+  },
+  "rebuys": {
+    "0": 0,
+    "1": 1,
+    "2": 0,
+    "3": 14,
+    "4": 1,
+    "5": 3
+  }
+}
