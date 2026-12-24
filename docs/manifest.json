@@ -1,0 +1,18 @@
+{
+  "name": "德州理性副驾 · 防上头助手",
+  "short_name": "德州副驾",
+  "description": "线下朋友局移动端德州扑克快速概率分析、底池赔率与上头刹车工具",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1014",
+  "theme_color": "#0b1014",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -20,6 +20,7 @@ from holdem.players import TightAggressiveBot, LoosePassiveBot, RandomCallerBot
 from holdem.llm import LLMPlayer, JevPlayer, DeepSeekBackend, OpenAICompatBackend, JevBackend
 from holdem.report import build_report, comparison_section
 from holdem.viewer import Viewer, build_snapshot
+from holdem.companion import serve_companion
 
 
 def make_hero(backend):
@@ -52,6 +53,8 @@ def main():
     ap.add_argument("--bb", type=int, default=10)
     ap.add_argument("--out", default=None)
     ap.add_argument("--viewer", action="store_true", help="serve a live table at http://HOST:PORT")
+    ap.add_argument("--companion", action="store_true",
+                    help="serve the mobile-first offline rational decision companion (docs/)")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--action-delay", type=float, default=None,
@@ -60,6 +63,10 @@ def main():
                     help="keep the viewer up this many seconds after the game ends")
     ap.add_argument("--compare", default=None, help="another run dir to compare against in the report")
     args = ap.parse_args()
+
+    if args.companion:
+        serve_companion(args.host, args.port)
+        return
 
     hero, label, stand_in = make_hero(args.backend)
     opps = [TightAggressiveBot("TAG-1", seed=args.seed + 1), LoosePassiveBot("跟注站-1", seed=args.seed + 2),

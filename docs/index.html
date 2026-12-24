@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1014">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="德州理性副驾">
+  <title>德州理性副驾 · 线下局防上头助手</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Top Compact Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-suit">♠</span>
+        <span class="brand-title">理性副驾</span>
+        <button id="tableSizeBtn" class="pill-btn" type="button" aria-expanded="false">
+          <span id="tableSizeLabel">5人桌</span> <span class="chev">▾</span>
+        </button>
+      </div>
+
+      <label class="brake-switch" for="tiltBrakeToggle" title="开启后自动收紧翻前范围并提高翻后跟注安全门槛，拦截冲动跟注">
+        <input id="tiltBrakeToggle" type="checkbox">
+        <span class="brake-track">
+          <span class="brake-thumb"></span>
+        </span>
+        <span class="brake-text">
+          <span class="brake-icon">🛡️</span>上头刹车
+        </span>
+      </label>
+    </header>
+
+    <!-- Collapsible Table Size Picker (2-9 Players, Default 5) -->
+    <div id="tableSizeDrawer" class="table-size-drawer hidden" role="region" aria-label="选择牌桌人数">
+      <span class="drawer-hint">本桌人数</span>
+      <div id="tableSizePills" class="size-pills"></div>
+    </div>
+
+    <!-- Tilt Brake Active Banner -->
+    <div id="brakeBanner" class="brake-banner hidden">
+      <span>🛡️ <b>上头刹车生效中</b> · 范围收紧 · 赔率门槛上调 · 大注先停 3 秒</span>
+    </div>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main">
+      <!-- 1. Hero Verdict Card -->
+      <section id="verdictCard" class="verdict-card tone-neutral" aria-live="polite">
+        <div class="verdict-head">
+          <div class="verdict-left">
+            <div id="verdictBadge" class="verdict-badge">等待选牌</div>
+            <h1 id="verdictTitle" class="verdict-title">点选 2 张手牌，秒出理性建议</h1>
+          </div>
+          <div class="verdict-right">
+            <span id="handTag" class="hand-tag hidden">-</span>
+            <span id="speedTag" class="speed-tag hidden">0ms</span>
+          </div>
+        </div>
+
+        <!-- Visual Equity vs Pot Odds Meter -->
+        <div id="meterWrap" class="meter-wrap hidden">
+          <div class="meter-nums">
+            <div>
+              <span class="m-label">预估胜率</span>
+              <strong id="eqNum" class="m-val">-</strong>
+            </div>
+            <div id="evChip" class="ev-chip hidden">-</div>
+            <div class="text-right">
+              <span id="reqLabel" class="m-label">回本赔率</span>
+              <strong id="reqNum" class="m-val">-</strong>
+            </div>
+          </div>
+          <div class="meter-bar">
+            <div id="eqFill" class="meter-fill" style="width:0%"></div>
+            <div id="potOddsMarker" class="meter-marker marker-odds hidden" title="底池赔率回本线"></div>
+            <div id="reqMarker" class="meter-marker marker-req hidden" title="安全门槛（含上头刹车缓冲）"></div>
+          </div>
+          <div class="meter-legend">
+            <span id="legendLeft">对抗范围胜率</span>
+            <span id="legendRight">虚线=回本线 · 实线=安全线</span>
+          </div>
+        </div>
+
+        <!-- Draw & Board Danger Tags -->
+        <div id="tagRow" class="tag-row hidden"></div>
+
+        <!-- Concise Anti-Tilt Reasons -->
+        <ul id="reasonList" class="reason-list">
+          <li>单手点选下方「点数 + 花色」（先点点数或先点花色都行），1.5 秒即可同步手牌。</li>
+          <li>无需记录全桌筹码——翻后点一下对方下注比例（如半池/满池），立即算出精确底池赔率与期望盈亏。</li>
+        </ul>
+
+        <!-- Actionable Discipline Button on Fold Verdicts -->
+        <div id="foldActionBar" class="fold-action-bar hidden">
+          <button id="heededFoldBtn" class="btn-heeded" type="button">
+            ✅ 听劝弃牌（理性 +1 并开下一手）
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Table Card Slots (Hole + Board) -->
+      <section class="slots-panel">
+        <div class="slots-top">
+          <div class="slot-group">
+            <div class="slot-group-label">我的手牌</div>
+            <div class="slot-row">
+              <button class="card-slot hero-slot" data-slot="h0" type="button" aria-label="手牌1"></button>
+              <button class="card-slot hero-slot" data-slot="h1" type="button" aria-label="手牌2"></button>
+            </div>
+          </div>
+
+          <div class="street-mid">
+            <span id="streetBadge" class="street-badge">翻前</span>
+            <button id="nextHandBtn" class="btn-next" type="button">下一手</button>
+          </div>
+
+          <div class="slot-group board-group">
+            <div class="slot-group-label">公共牌（翻 / 转 / 河）</div>
+            <div class="slot-row">
+              <button class="card-slot" data-slot="b0" type="button" aria-label="翻牌1"></button>
+              <button class="card-slot" data-slot="b1" type="button" aria-label="翻牌2"></button>
+              <button class="card-slot" data-slot="b2" type="button" aria-label="翻牌3"></button>
+              <button class="card-slot turn-slot" data-slot="b3" type="button" aria-label="转牌"></button>
+              <button class="card-slot river-slot" data-slot="b4" type="button" aria-label="河牌"></button>
+            </div>
+          </div>
+        </div>
+        <div id="partialBoardHint" class="partial-hint hidden"></div>
+      </section>
+
+      <!-- 3. Context Quick Controls (Preflop vs Postflop auto-switch) -->
+      <section class="controls-panel">
+        <!-- Preflop Controls -->
+        <div id="preflopControls">
+          <div class="ctrl-row">
+            <span class="ctrl-label">我的位置</span>
+            <div id="posPills" class="pill-group"></div>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">翻前局面</span>
+            <div id="facingPills" class="pill-group">
+              <button class="seg-btn active" data-facing="unopened" type="button">无人加注</button>
+              <button class="seg-btn" data-facing="raise" type="button">有人加注</button>
+              <button class="seg-btn" data-facing="3bet" type="button">大加注/3-Bet</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Postflop Controls -->
+        <div id="postflopControls" class="hidden">
+          <div class="ctrl-row bet-row">
+            <div class="ctrl-label-wrap">
+              <span class="ctrl-label">对手下注</span>
+              <button id="exactToggleBtn" class="link-btn" type="button">填筹码</button>
+            </div>
+            <div id="ratioPills" class="pill-group scroll-pills">
+              <button class="seg-btn" data-ratio="0" type="button">过牌</button>
+              <button class="seg-btn" data-ratio="0.33" type="button">1/3池</button>
+              <button class="seg-btn active" data-ratio="0.5" type="button">半池</button>
+              <button class="seg-btn" data-ratio="0.67" type="button">2/3池</button>
+              <button class="seg-btn" data-ratio="1" type="button">满池</button>
+              <button class="seg-btn" data-ratio="1.5" type="button">1.5×</button>
+              <button class="seg-btn" data-ratio="2" type="button">2×全下</button>
+            </div>
+          </div>
+
+          <!-- Optional Exact Chips Input -->
+          <div id="exactInputs" class="exact-row hidden">
+            <label class="exact-field">
+              <span>当前底池</span>
+              <input id="potInput" type="number" inputmode="decimal" min="0" placeholder="如 150">
+            </label>
+            <label class="exact-field">
+              <span>需跟注</span>
+              <input id="callInput" type="number" inputmode="decimal" min="0" placeholder="如 75">
+            </label>
+          </div>
+
+          <div class="ctrl-row split-row">
+            <div class="sub-ctrl">
+              <span class="ctrl-label">在池对手</span>
+              <div id="oppCountPills" class="pill-group compact"></div>
+            </div>
+            <div class="sub-ctrl">
+              <span class="ctrl-label">对手风格</span>
+              <div id="oppStylePills" class="pill-group compact">
+                <button class="seg-btn" data-style="tight" type="button">紧</button>
+                <button class="seg-btn active" data-style="normal" type="button">常规</button>
+                <button class="seg-btn" data-style="loose" type="button">松浪</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Ultra-Fast Thumb Card Picker (Rank + 4-Color Suit, Either Order!) -->
+      <section class="picker-panel" aria-label="极速选牌器">
+        <div class="picker-status">
+          <span id="pickerGuide">选牌：点「点数」+「花色」填入 <b id="targetSlotName">手牌 1</b></span>
+          <button id="clearPendingBtn" class="link-btn hidden" type="button">取消半选</button>
+        </div>
+
+        <div id="rankGrid" class="rank-grid"></div>
+        <div id="suitGrid" class="suit-grid">
+          <button class="suit-btn suit-0" data-suit="0" type="button"><span class="s-ico">♠</span><span class="s-nm">黑桃</span></button>
+          <button class="suit-btn suit-1" data-suit="1" type="button"><span class="s-ico">♥</span><span class="s-nm">红桃</span></button>
+          <button class="suit-btn suit-2" data-suit="2" type="button"><span class="s-ico">♦</span><span class="s-nm">方块</span></button>
+          <button class="suit-btn suit-3" data-suit="3" type="button"><span class="s-ico">♣</span><span class="s-nm">梅花</span></button>
+        </div>
+      </section>
+
+      <!-- 5. Collapsible Discipline Log & Odds Cheat Sheet -->
+      <details class="footer-drawer">
+        <summary>
+          <span>📊 本场理性记录（已听劝躲坑 <b id="statSaved">0</b> 次）与赔率速查</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-n" id="statSavedBig">0</div>
+              <div class="stat-l">听劝弃牌躲坑</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-n" id="statBrakeBig">0</div>
+              <div class="stat-l">刹车拦截次数</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-n" id="statHandsBig">0</div>
+              <div class="stat-l">本场分析手数</div>
+            </div>
+          </div>
+          <div class="cheat-sheet">
+            <div class="cheat-title">线下局防上头速记</div>
+            <div class="cheat-grid">
+              <span>1/3 池 → 需 20%</span>
+              <span>半池 → 需 25%</span>
+              <span>2/3 池 → 需 28.6%</span>
+              <span>满池 → 需 33.3%</span>
+              <span>同花听牌 9张 → 翻牌35% / 转牌20%</span>
+              <span>两头顺 8张 → 翻牌32% / 转牌17%</span>
+            </div>
+          </div>
+          <div class="drawer-actions">
+            <button id="resetStatsBtn" class="btn-ghost" type="button">重置本场统计</button>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
