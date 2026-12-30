@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1014">
+  <meta name="theme-color" content="#080d12">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="德州理性副驾">
-  <title>德州理性副驾 · 线下局防上头助手</title>
+  <title>德州理性副驾 · 3D 线下局防上头助手</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
-<body>
+<body class="mode-3d">
   <div id="app" class="app">
     <!-- Top Compact Bar -->
     <header class="topbar">
@@ -22,6 +22,9 @@
         <span class="brand-title">理性副驾</span>
         <button id="tableSizeBtn" class="pill-btn" type="button" aria-expanded="false">
           <span id="tableSizeLabel">5人桌</span> <span class="chev">▾</span>
+        </button>
+        <button id="mode3dBtn" class="pill-btn pill-3d active" type="button" aria-pressed="true" title="切换 3D 立体牌桌 / 平面模式">
+          3D
         </button>
       </div>
 
@@ -47,9 +50,9 @@
       <span>🛡️ <b>上头刹车生效中</b> · 范围收紧 · 赔率门槛上调 · 大注先停 3 秒</span>
     </div>
 
-    <!-- Main Scrollable Viewport -->
+    <!-- Main Viewport -->
     <main class="main">
-      <!-- 1. Hero Verdict Card -->
+      <!-- 1. Hero Verdict Card (3D Beveled Glass Panel) -->
       <section id="verdictCard" class="verdict-card tone-neutral" aria-live="polite">
         <div class="verdict-head">
           <div class="verdict-left">
@@ -103,30 +106,51 @@
         </div>
       </section>
 
-      <!-- 2. Table Card Slots (Hole + Board) -->
-      <section class="slots-panel">
-        <div class="slots-top">
-          <div class="slot-group">
-            <div class="slot-group-label">我的手牌</div>
-            <div class="slot-row">
-              <button class="card-slot hero-slot" data-slot="h0" type="button" aria-label="手牌1"></button>
-              <button class="card-slot hero-slot" data-slot="h1" type="button" aria-label="手牌2"></button>
-            </div>
-          </div>
+      <!-- 2. 3D Casino Poker Felt Table Stage -->
+      <section id="tableStage" class="table-stage" aria-label="3D 德州牌桌">
+        <div class="stage-perspective">
+          <div id="tablePlane" class="table-plane">
+            <!-- Wood & Leather Rail + Emerald Felt -->
+            <div class="felt-rail">
+              <div class="felt-surface">
+                <div class="felt-spotlight"></div>
+                <div class="felt-inner-line"></div>
 
-          <div class="street-mid">
-            <span id="streetBadge" class="street-badge">翻前</span>
-            <button id="nextHandBtn" class="btn-next" type="button">下一手</button>
-          </div>
+                <!-- Top Row: Community Board Cards on the Felt -->
+                <div class="felt-board-zone">
+                  <div class="felt-zone-head">
+                    <span class="felt-label">公共牌 · 翻 / 转 / 河</span>
+                    <div class="felt-meta-right">
+                      <span id="streetBadge" class="street-badge">翻前</span>
+                      <div id="chipStack3d" class="chip-stack-3d" title="当前下注压力筹码堆"></div>
+                    </div>
+                  </div>
+                  <div class="board-slots-3d">
+                    <button class="card-slot board-slot" data-slot="b0" type="button" aria-label="翻牌1"></button>
+                    <button class="card-slot board-slot" data-slot="b1" type="button" aria-label="翻牌2"></button>
+                    <button class="card-slot board-slot" data-slot="b2" type="button" aria-label="翻牌3"></button>
+                    <button class="card-slot board-slot turn-slot" data-slot="b3" type="button" aria-label="转牌"></button>
+                    <button class="card-slot board-slot river-slot" data-slot="b4" type="button" aria-label="河牌"></button>
+                  </div>
+                </div>
 
-          <div class="slot-group board-group">
-            <div class="slot-group-label">公共牌（翻 / 转 / 河）</div>
-            <div class="slot-row">
-              <button class="card-slot" data-slot="b0" type="button" aria-label="翻牌1"></button>
-              <button class="card-slot" data-slot="b1" type="button" aria-label="翻牌2"></button>
-              <button class="card-slot" data-slot="b2" type="button" aria-label="翻牌3"></button>
-              <button class="card-slot turn-slot" data-slot="b3" type="button" aria-label="转牌"></button>
-              <button class="card-slot river-slot" data-slot="b4" type="button" aria-label="河牌"></button>
+                <!-- Bottom Row: Elevated Fanned Hero Hole Cards + Dealer Puck + Next Hand -->
+                <div class="felt-hero-zone">
+                  <div class="hero-left-info">
+                    <div class="felt-label gold">我的底牌</div>
+                    <div id="dealerPuck" class="dealer-puck" title="庄位 BTN">D</div>
+                  </div>
+
+                  <div class="hero-slots-3d">
+                    <button class="card-slot hero-slot hero-left" data-slot="h0" type="button" aria-label="手牌1"></button>
+                    <button class="card-slot hero-slot hero-right" data-slot="h1" type="button" aria-label="手牌2"></button>
+                  </div>
+
+                  <div class="hero-right-actions">
+                    <button id="nextHandBtn" class="btn-next-3d" type="button">↺ 下一手</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -198,7 +222,7 @@
         </div>
       </section>
 
-      <!-- 4. Ultra-Fast Thumb Card Picker (Rank + 4-Color Suit, Either Order!) -->
+      <!-- 4. Ultra-Fast 3D Keycap Thumb Card Picker -->
       <section class="picker-panel" aria-label="极速选牌器">
         <div class="picker-status">
           <span id="pickerGuide">选牌：点「点数」+「花色」填入 <b id="targetSlotName">手牌 1</b></span>
@@ -256,7 +280,7 @@
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
-  <script src="engine.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="engine.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

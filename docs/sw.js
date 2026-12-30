@@ -1,5 +1,5 @@
-const CACHE = 'holdem-copilot-v2';
-const ASSETS = ['./', './index.html', './styles.css?v=2', './engine.js?v=2', './app.js?v=2', './manifest.json', './icon.svg'];
+const CACHE = 'holdem-copilot-v3';
+const ASSETS = ['./', './index.html', './styles.css?v=3', './engine.js?v=3', './app.js?v=3', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
