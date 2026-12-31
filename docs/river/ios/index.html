@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a3b33">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>River · iPhone 触感版</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color:#163d34;background:#082e29;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;-webkit-text-size-adjust:100%}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 22% 12%,#1a5949,transparent 74%),#082e29}
+    main{width:min(100%,482px);background:#f5f6f0;border-radius:24px;overflow:hidden;box-shadow:0 22px 70px #00191563}
+    header{position:relative;background:radial-gradient(ellipse at 84% 35%,#176352,transparent 71%),#0a3b33;color:#fffefa;padding:30px 27px 23px}
+    .brand{display:flex;align-items:center;gap:6px;font:bold italic 29px Georgia,serif;letter-spacing:-1px}
+    .brand svg{width:28px;height:30px;fill:#f1d49c}
+    h1{font-size:25px;line-height:1.35;margin:32px 0 7px;letter-spacing:.4px}
+    p{margin:0}
+    header p{font-size:15px;color:#cee3d8}
+    .cards{position:absolute;top:32px;right:34px;height:84px;width:102px;pointer-events:none}
+    .cards span{position:absolute;display:grid;justify-items:center;align-content:center;width:53px;height:76px;border-radius:7px;background:#fffef8;box-shadow:1px 5px 10px #04231e59;line-height:1;color:#25334b;font:bold 28px/1.06 Georgia,serif}
+    .cards span:first-child{transform:rotate(-13deg);top:7px;left:6px}
+    .cards span:last-child{transform:rotate(12deg);color:#c5364d;left:43px;top:5px}
+    .cards svg{width:24px;height:24px;fill:currentColor}
+    section{padding:25px 27px 23px}
+    .steps{margin:0;padding:0;list-style:none}
+    li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start}
+    li+li{margin-top:22px}
+    li b{background:#e0eae1;color:#105146;font:bold 14px/26px -apple-system,sans-serif;text-align:center;border-radius:50%}
+    li strong{font-size:17px;font-weight:600;line-height:26px}
+    li p{margin-top:3px;color:#4b625a;font-size:14px}
+    a{color:#105749;font-weight:600;text-underline-offset:3px}
+    .btn{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#0c483d;color:#fff;height:49px;border-radius:12px;margin-top:12px;gap:7px;font-size:16px}
+    .secondary{background:transparent;color:#0b463a;border:1px solid #9ebcb1}
+    .btn:active{opacity:.8}
+    .links{display:flex;justify-content:center;gap:24px;font-size:14px;margin-top:22px;border-top:1px solid #d8e1d9;padding-top:17px}
+    details{font-size:14px;color:#466259;margin-top:20px}
+    summary{text-align:center;color:#24594c;cursor:pointer;font-weight:500}
+    details p{margin-top:10px}
+    a:focus-visible,summary:focus-visible{outline:3px solid #dfa337;outline-offset:3px}
+    @media(max-width:500px){body{display:block;background:#f5f6f0}main{width:100%;border-radius:0;box-shadow:none}header{padding:calc(22px + env(safe-area-inset-top)) 22px 21px}.cards{top:calc(24px + env(safe-area-inset-top));right:26px}section{padding:22px 22px calc(18px + env(safe-area-inset-bottom))}}
+    @media(max-width:355px){.cards{transform:scale(.8);right:11px;top:calc(17px + env(safe-area-inset-top))}h1{font-size:22px}section{padding-inline:17px}header p{font-size:14px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1C12.6 7.8 2.6 11.1 2.6 19a7 7 0 0 0 12.4 4.2C14.7 26 13.7 28.6 11 31h10c-2.6-2.4-3.7-5-4-7.8A7 7 0 0 0 29.4 19C29.4 11.1 19.4 7.8 16 1Z"/><path d="m16 8 1.5 5 5 2-5 1.6L16 22l-1.6-5.4L9.5 15l4.9-2Z" fill="#0a3b33"/></svg>River</div>
+    <div class="cards" aria-hidden="true"><span>A<svg viewBox="0 0 32 32"><path d="M16 1C12.6 7.8 2.6 11.1 2.6 19a7 7 0 0 0 12.4 4.2C14.7 26 13.7 28.6 11 31h10c-2.6-2.4-3.7-5-4-7.8A7 7 0 0 0 29.4 19C29.4 11.1 19.4 7.8 16 1Z"/></svg></span><span>K<svg viewBox="0 0 32 32"><path d="M16 30C12 23.5 1.4 18.3 1.4 10.1A7.65 7.65 0 0 1 16 6.6a7.65 7.65 0 0 1 14.6 3.5C30.6 18.3 20 23.5 16 30Z"/></svg></span></div>
+    <h1>iPhone 触感版</h1>
+    <p>滑选成功后轻震一次，取消或重复选牌不震。</p>
+  </header>
+  <section>
+    <ol class="steps">
+      <li><b>1</b><div><strong>安装 Scripting</strong><p>用它运行触感版，已安装可跳过。</p>
+        <a id="store" class="btn secondary" href="https://apps.apple.com/cn/app/id6479691128">在 App Store 获取 Scripting</a></div></li>
+      <li><b>2</b><div><strong>导入 River</strong><p>用 Safari 点下方按钮，在 Scripting 中确认导入。</p>
+        <a id="install" class="btn" href="scripting://import_scripts?urls=%5B%22https%3A%2F%2Fqttsurfing.github.io%2Fholdem-sim%2Friver%2Fios%2FRiver.scripting%22%5D">导入触感版</a></div></li>
+      <li><b>3</b><div><strong>运行并试震</strong><p>在 Scripting 中点 River。按住 A 向上滑再松手，录入黑桃 A。右上角设置可试震或切换强度。</p></div></li>
+    </ol>
+    <div class="links"><a id="launch" href="scripting://run_single/River">打开已导入的 River</a><a href="../">使用普通网页版</a></div>
+    <details><summary>导入没反应？</summary>
+      <p>请先打开一次 Scripting，再回到 Safari 试试<a href="https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fqttsurfing.github.io%2Fholdem-sim%2Friver%2Fios%2FRiver.scripting%22%5D">官方导入页</a>。也可以<a href="./River.scripting" download="River.scripting">下载离线包</a>，在「文件」中用 Scripting 打开。</p>
+      <p>导入后可以离线选牌。拍翻牌时，照片在本机处理。实际触感取决于设备和系统设置。</p>
+    </details>
+  </section>
+</main>
+</body>
+</html>
