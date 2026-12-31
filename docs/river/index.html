@@ -1,0 +1,3400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08372f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <title>River · 德州副驾</title>
+  <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --felt: #0c423a;
+  --night: #082e2a;
+  --gold: #f1d49c;
+  --paper: #eff2ee;
+  --ivory: #fffefa;
+  --ink: #162f2c;
+  --sage: #536965;
+  --line: #d6dfda;
+  --serif: "Georgia", "Baskerville", "Times New Roman", serif;
+  --text: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --numbers: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--text);
+  background: var(--night);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 30% 0, #164a41, transparent 68%), #072d28;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.1;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #e9a437;
+  outline-offset: 1px;
+  z-index: 2;
+}
+svg {
+  display: block;
+  fill: none;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+.icon {
+  height: 20px;
+  width: 20px;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tiny {
+  width: 14px;
+  height: 14px;
+}
+.iconButton {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+[hidden] {
+  display: none !important;
+}
+.app {
+  width: min(100%, 500px);
+  margin: auto;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(0, 41fr) minmax(0, 51fr) minmax(54px, 8fr);
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --side: clamp(14px, 4.6vw, 24px);
+  height: clamp(calc(552px + var(--top) + var(--bottom)), 100vh, 980px);
+  height: clamp(calc(552px + var(--top) + var(--bottom)), 100svh, 980px);
+  background: var(--paper);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.felt {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ivory);
+  background:
+    radial-gradient(ellipse at 42% 25%, #14574a 0, transparent 74%),
+    linear-gradient(150deg, #0a3c35, #08352f 65%, #062d28);
+  padding: calc(var(--top) + clamp(4px, 1.1svh, 12px)) var(--side) clamp(10px, 2.1svh, 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+.felt:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg width='146' height='146' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.6' d='M0 0h146v146H0z'/%3E%3C/svg%3E");
+}
+header,
+h1,
+.zoneHead,
+.toolbar,
+footer,
+.sheetHeader,
+.settingRow,
+.results,
+.emptyResult,
+.readoutLead,
+.situation {
+  display: flex;
+  align-items: center;
+}
+header {
+  gap: 10px;
+  min-height: 35px;
+}
+h1 {
+  flex: 1;
+  gap: 6px;
+  font-weight: 500;
+}
+.mark {
+  width: 27px;
+  height: 27px;
+  color: var(--gold);
+}
+h1 em {
+  font: italic bold 27px/1 var(--serif);
+  letter-spacing: -1.3px;
+}
+h1 span {
+  color: #c3dcd3;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  margin-left: 5px;
+  padding-left: 11px;
+  border-left: 1px solid #ffffff38;
+}
+.subtle {
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 9px 0 12px;
+  height: 33px;
+  gap: 6px;
+  background: #ffffff0b;
+  border: 1px solid #ffffff30;
+  border-radius: 24px;
+}
+.subtle .icon:first-child {
+  width: 16px;
+}
+#settings {
+  margin-right: -7px;
+}
+#settings.on {
+  color: var(--gold);
+}
+.zone {
+  display: grid;
+  grid-template-columns: 2fr 5fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 5%;
+  row-gap: clamp(2px, 0.55svh, 6px);
+  flex: 0 0 auto;
+  position: relative;
+}
+.zoneHead {
+  font-size: 12px;
+  letter-spacing: 0.65px;
+  height: 21px;
+  color: #d1e5dd;
+  justify-content: space-between;
+}
+#privacy {
+  height: 36px;
+  position: relative;
+  z-index: 2;
+  font-weight: 500;
+  gap: 7px;
+}
+#privacy .icon {
+  width: 16px;
+  color: #abd1c4;
+}
+#street {
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+}
+#street:before {
+  content: "";
+  border: 1px solid currentColor;
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+}
+.slots {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(4px, 1.3vw, 8px);
+  height: clamp(46px, 8.3svh, 84px);
+}
+.hole {
+  grid-template-columns: repeat(2, 1fr);
+}
+.board {
+  grid-template-columns: repeat(5, 1fr);
+}
+.slot {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  border-radius: 6px;
+  height: 100%;
+  border: 1px dashed #b9ddd35c;
+  background: #072c262b;
+}
+.slot:before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #cde6d439;
+}
+.slot.filled,
+.slot.back {
+  border: 0;
+}
+.slot.filled:before,
+.slot.back:before,
+.slot.current:before {
+  display: none;
+}
+.slot.back {
+  background:
+    repeating-linear-gradient(45deg, #d5eadd29 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, #d5eadd29 0 1px, transparent 1px 5px), #24584f;
+  box-shadow:
+    inset 0 0 0 1px #b8d2bd99,
+    inset 0 0 0 3px #24584f,
+    inset 0 0 0 4px #c6d7c45c;
+}
+.slot.back svg {
+  color: #cddcba;
+  width: 60%;
+  height: 47%;
+  background: #24584f;
+  border-radius: 50%;
+  padding: 3px;
+  border: 1px solid #ccd9be88;
+}
+.slot.current {
+  border: 1.5px solid var(--gold);
+  background: #f8d18414;
+  color: var(--gold);
+}
+.slot.current .icon {
+  height: 42%;
+  width: 50%;
+}
+.slot.filled,
+.sampleCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  box-shadow: 0 2px 3px #0002;
+  background: var(--ivory);
+  color: var(--suit);
+  font: bold clamp(21px, 3.35svh, 33px)/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.8px;
+}
+.slot.filled svg {
+  width: 50%;
+  height: 34%;
+  margin-top: 4px;
+}
+.slot.changing {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+[data-suit="0"] {
+  --suit: #25334b;
+}
+[data-suit="1"] {
+  --suit: #c5364d;
+}
+[data-suit="2"] {
+  --suit: #2367b9;
+}
+[data-suit="3"] {
+  --suit: #107452;
+}
+.readout {
+  border-top: 1px solid #e6eedd30;
+  display: flex;
+  align-items: center;
+  height: clamp(54px, 9.6svh, 96px);
+}
+.results,
+.emptyResult {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 3px;
+}
+.readout b,
+.readout small {
+  display: block;
+}
+.readout b {
+  font-size: 17px;
+  line-height: 1.23;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+.readout small {
+  color: #bdd4ce;
+  font: 12px/1.3 var(--text);
+  margin-top: 5px;
+}
+.readoutLead {
+  gap: 11px;
+}
+.readoutLead > .icon {
+  width: 32px;
+  height: 32px;
+  color: var(--gold);
+  stroke-width: 1.25;
+}
+.try {
+  font-size: 13px;
+  color: var(--gold);
+  gap: 4px;
+  height: 40px;
+  white-space: nowrap;
+}
+.results .metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.results .metric b {
+  font: 600 clamp(18px, 2.65svh, 25px)/1.13 var(--numbers);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.4px;
+}
+.results .metric small {
+  margin-top: 0;
+}
+.results .mainMetric b {
+  color: var(--gold);
+  font-size: clamp(23px, 3.35svh, 34px);
+}
+.results .summary {
+  flex: 1;
+  padding-left: 5%;
+}
+.results .summary b {
+  font-size: clamp(16px, 2.3svh, 20px);
+}
+.results > .icon {
+  opacity: 0.72;
+  width: 16px;
+}
+.situation {
+  gap: 8px;
+  height: clamp(35px, 5svh, 48px);
+}
+.situation .position,
+.segment {
+  background: #001c173f;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  height: 100%;
+}
+.situation .position {
+  flex: 0 0 25%;
+  gap: 4px;
+  white-space: nowrap;
+  color: #e3eee9;
+}
+.segment {
+  flex: 1;
+  display: flex;
+  padding: 3px;
+}
+.segment button {
+  flex: 1;
+  color: #d4e4dd;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.segment button[aria-pressed="true"] {
+  color: #fff;
+  background: #ffffff29;
+  box-shadow: 0 0 0 1px #ffffff1a inset;
+  font-weight: 600;
+}
+.picker {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  padding: 0 12px;
+  min-height: 0;
+}
+.toolbar {
+  gap: 10px;
+  height: clamp(45px, 6.5svh, 64px);
+  flex-shrink: 0;
+  padding: 0 4px;
+  font-size: 13px;
+}
+.modes {
+  padding: 3px;
+  border-radius: 10px;
+  background: #dde5df;
+  display: flex;
+  flex-shrink: 0;
+}
+.modes button {
+  color: var(--sage);
+  padding: 0 13px;
+  min-height: 27px;
+  border-radius: 7px;
+}
+.modes button[aria-pressed="true"] {
+  color: var(--night);
+  background: var(--ivory);
+  box-shadow: 0 1px 3px #143f3420;
+  font-weight: 650;
+}
+#hint {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--sage);
+  font-size: 12px;
+  white-space: nowrap;
+}
+#undo {
+  height: 100%;
+  gap: 4px;
+  color: var(--felt);
+}
+#undo:disabled {
+  opacity: 0.45;
+}
+#undo .icon {
+  width: 17px;
+}
+.keypad {
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: clamp(7px, 1.1svh, 12px);
+}
+.bank {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(28px, 8.2vw, 38px) 1fr;
+  gap: 8px;
+  align-items: center;
+}
+.bank + .bank:before {
+  position: absolute;
+  top: clamp(-7px, -0.6svh, -4px);
+  height: 1px;
+  width: 100%;
+  content: "";
+  background: var(--line);
+}
+.chip {
+  background: var(--suit);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: 100%;
+  color: white;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.chip svg {
+  width: 54%;
+  height: 54%;
+}
+.chip:after {
+  position: absolute;
+  content: "";
+  inset: 2px;
+  background: repeating-conic-gradient(#fff0 0deg 15deg, #fffe 15deg 30deg, #fff0 30deg 45deg);
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(farthest-side, transparent 78%, #000 80%);
+  mask: radial-gradient(farthest-side, transparent 78%, #000 80%);
+}
+.bankRows {
+  display: grid;
+  height: 100%;
+  gap: 4px;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 1fr);
+}
+.key {
+  font: 600 clamp(19px, 2.7svh, 26px)/1 var(--numbers);
+  color: var(--suit);
+  background: var(--ivory);
+  border-radius: 8px;
+  box-shadow:
+    0 1.5px 1px #142e271f,
+    0 0 0 1px #14352706;
+  min-height: 0;
+}
+.bank .key {
+  grid-column: span 2;
+}
+.bank .key:nth-child(8) {
+  grid-column: 2 / span 2;
+}
+.key:active:not(:disabled),
+.key.highlight {
+  background: var(--suit);
+  color: white;
+  box-shadow: inset 0 1px 3px #0001;
+}
+.key:disabled {
+  background: #e0e7e1;
+  box-shadow: none;
+  color: #53696575;
+}
+.key:disabled .icon {
+  width: 16px;
+}
+.swipePad {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 4px 0;
+  gap: clamp(7px, 1.5svh, 16px);
+}
+.directions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  height: 21%;
+}
+.directions .key {
+  gap: 7px;
+  font-size: 18px;
+}
+.directions .pip {
+  width: clamp(20px, 3.2svh, 32px);
+  height: 70%;
+}
+#swipeHelp {
+  text-align: center;
+  font-size: 13px;
+  color: var(--sage);
+  min-height: 19px;
+}
+.ranks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 7px;
+  flex: 1;
+  --suit: var(--ink);
+}
+.ranks .key {
+  font-size: clamp(23px, 3.5svh, 33px);
+  touch-action: none;
+}
+.ranks .cancel {
+  grid-column: span 2;
+  font: 500 15px var(--text);
+}
+footer {
+  background: var(--paper);
+  gap: 10px;
+  padding: 10px 14px calc(10px + var(--bottom));
+}
+.primary,
+.secondary {
+  padding: 0 12px;
+  height: 46px;
+  border-radius: 12px;
+  font-size: 16px;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+}
+.primary {
+  background: var(--felt);
+  color: white;
+  gap: 12px;
+}
+.secondary {
+  border: 1px solid #b4c7bf;
+  color: var(--felt);
+  gap: 9px;
+}
+footer .secondary,
+footer .primary {
+  height: 100%;
+}
+footer .secondary {
+  flex: 2;
+}
+footer .primary {
+  flex: 3;
+}
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.5;
+}
+button:active:not(.key):not(:disabled) {
+  opacity: 0.72;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 8%);
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 10px 18px;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  background: #112a28f0;
+  box-shadow: 0 3px 15px #0002;
+  border: 1px solid #fff3;
+  border-radius: 24px;
+  pointer-events: none;
+  width: max-content;
+  max-width: 88vw;
+}
+dialog {
+  border: none;
+  border-radius: 23px;
+  background: #f6f8f4;
+  color: var(--ink);
+  padding: 0 22px 24px;
+  width: min(440px, 94vw);
+  max-height: 90vh;
+  max-height: 90svh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 80px #0004;
+}
+dialog::backdrop {
+  background: #041a18a3;
+}
+.sheetHeader {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  padding: 14px 0;
+  justify-content: space-between;
+  z-index: 2;
+}
+.sheetHeader h2 {
+  font-size: 20px;
+  letter-spacing: 0.2px;
+}
+#closeSheet {
+  background: #e9efeb;
+  margin-right: -4px;
+}
+.settingRow,
+.detailLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 51px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.settingRow:has(input) {
+  border: 0;
+  margin-top: 7px;
+  min-height: 42px;
+  font-weight: 600;
+}
+.settingRow select {
+  font-size: 16px;
+  border: none;
+  color: var(--felt);
+  font-weight: 600;
+  text-align: right;
+  background: transparent;
+  max-width: 60%;
+}
+.settingRow input {
+  width: 21px;
+  height: 21px;
+  accent-color: var(--felt);
+}
+#content p {
+  font-size: 15px;
+  margin: 12px 0;
+  line-height: 1.65;
+}
+#content .help {
+  font-size: 13px;
+  color: var(--sage);
+  margin: 4px 0 10px;
+  line-height: 1.6;
+}
+.detailLine {
+  font-size: 20px;
+}
+.detailLine strong {
+  font: 600 28px var(--numbers);
+}
+.full {
+  width: 100%;
+  margin-top: 12px;
+}
+@media (max-width: 520px) {
+  .app {
+    grid-template-rows: calc(40% + var(--top) * 0.6 - var(--bottom) * 0.35) 1fr calc(
+        clamp(55px, 8.4svh, 80px) + var(--bottom)
+      );
+  }
+  dialog {
+    border-radius: 22px 22px 0 0;
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 20px calc(18px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 730px) {
+  .felt {
+    gap: 2px;
+    padding-top: calc(var(--top) + 4px);
+    padding-bottom: 9px;
+  }
+  header {
+    min-height: 32px;
+  }
+  .slots {
+    height: clamp(45px, 7.9svh, 55px);
+  }
+  .zone {
+    row-gap: 2px;
+  }
+  .readout {
+    height: clamp(50px, 8.8svh, 61px);
+  }
+  .readout small {
+    margin-top: 3px;
+  }
+  .bankRows {
+    gap: 3px;
+  }
+  .toolbar {
+    height: 43px;
+  }
+  footer {
+    padding: 8px 12px calc(8px + var(--bottom));
+  }
+}
+@media (max-width: 365px) {
+  .picker {
+    padding: 0 8px;
+  }
+  .bank {
+    gap: 5px;
+  }
+  .bankRows {
+    gap: 3px;
+  }
+  .modes button {
+    padding: 0 9px;
+  }
+  h1 span {
+    font-size: 11px;
+    padding-left: 7px;
+    margin-left: 0;
+    letter-spacing: 0.5px;
+  }
+  h1 em {
+    font-size: 24px;
+  }
+  header {
+    gap: 4px;
+  }
+  .readoutLead {
+    gap: 7px;
+  }
+  .readoutLead > .icon {
+    display: none;
+  }
+  .situation .position,
+  .segment button {
+    font-size: 12px;
+  }
+  .results .summary {
+    padding-left: 2%;
+  }
+  .readout small {
+    font-size: 11px;
+  }
+  .key {
+    border-radius: 6px;
+  }
+}
+@media (min-width: 521px) {
+  .app {
+    border-radius: 22px;
+    box-shadow:
+      0 22px 100px #001f1c66,
+      0 0 0 1px #ffffff26;
+  }
+}
+@media (min-width: 850px) {
+  .app {
+    width: min(95vw, 1030px);
+    height: clamp(562px, 75vh, 655px);
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 90px;
+  }
+  .felt {
+    grid-row: 1 / 3;
+    padding: 32px;
+  }
+  h1 em {
+    font-size: 33px;
+  }
+  .mark {
+    width: 32px;
+    height: 32px;
+  }
+  .zone {
+    row-gap: 12px;
+  }
+  .zoneHead,
+  #street {
+    font-size: 14px;
+  }
+  .slots {
+    height: clamp(70px, 7.4vw, 84px);
+  }
+  .slot.filled {
+    font-size: 31px;
+  }
+  .readout {
+    height: 23%;
+    border-bottom: 1px solid #e6eedd30;
+  }
+  .readout b {
+    font-size: 20px;
+  }
+  .readout small,
+  .try {
+    font-size: 14px;
+  }
+  .results .mainMetric b {
+    font-size: 35px;
+  }
+  .situation {
+    height: 48px;
+  }
+  .picker {
+    padding: 3px 24px 0;
+  }
+  .toolbar {
+    height: 72px;
+    font-size: 15px;
+  }
+  .modes button {
+    min-height: 33px;
+  }
+  #hint {
+    font-size: 14px;
+  }
+  .bank {
+    gap: 12px;
+  }
+  .keypad {
+    gap: 14px;
+  }
+  .bank + .bank:before {
+    top: -7px;
+  }
+  .bankRows {
+    gap: 5px;
+  }
+  .bank .key {
+    font-size: 23px;
+  }
+  footer {
+    padding: 16px 24px 24px;
+  }
+}
+@media (hover: hover) {
+  button:not(.key):not(:disabled):hover {
+    filter: brightness(1.14);
+  }
+  .key:not(:disabled):not(.highlight):hover {
+    box-shadow: 0 0 0 1.5px var(--suit) inset;
+  }
+  .slot.filled:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slot {
+    transition: transform 0.115s;
+  }
+  .key:active {
+    transform: translateY(1px);
+  }
+  dialog[open] {
+    animation: up 0.16s ease-out;
+  }
+  @keyframes up {
+    from {
+      transform: translateY(10px);
+      opacity: 0.2;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+.photoGuide {
+  margin-bottom: 14px;
+  border-radius: 13px;
+  background: linear-gradient(130deg, #135346, var(--night));
+  padding: 13px;
+}
+.guideCards,
+.detected {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.guideCards {
+  border: 1px dashed #f1d49c9c;
+  padding: 15px;
+  border-radius: 8px;
+}
+.sampleCard {
+  width: 64px;
+  height: 84px;
+  border-radius: 7px;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+}
+.sampleCard svg {
+  height: 28px;
+  width: 32px;
+  margin-top: 3px;
+}
+.sampleCard.clash {
+  outline: 2px solid #bf2841;
+}
+.photoActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.photoActions button:first-child {
+  flex: 2;
+}
+.photoActions button:last-child {
+  flex: 3;
+}
+.link {
+  color: var(--felt);
+  font-size: 14px;
+  min-height: 36px;
+}
+#snapshot canvas {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  max-height: 32svh;
+  border-radius: 9px;
+  background: #e0e6e0;
+}
+.detected {
+  padding: 10px 0;
+}
+#scanStatus {
+  text-align: center;
+  font-size: 14px;
+}
+.warn {
+  color: #b32240;
+}
+.corrections {
+  height: clamp(365px, 63svh, 435px);
+}
+.corrections .bank {
+  grid-template-columns: 26px 1fr;
+  gap: 5px;
+}
+.corrections .bankRows {
+  gap: 3px;
+}
+.corrections .key {
+  font-size: 18px;
+}
+.picker {
+  position: relative;
+}
+.behind {
+  visibility: hidden;
+}
+#river {
+  position: absolute;
+  inset: clamp(45px, 6.5svh, 64px) 5% 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 4px;
+}
+.riverTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: var(--sage);
+  font-size: 14px;
+}
+.riverTitle strong {
+  font-size: 21px;
+  color: var(--ink);
+}
+.bestFive {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bestFive .sampleCard {
+  width: 18%;
+  height: clamp(65px, 11.8svh, 115px);
+  font-size: clamp(22px, 3.5svh, 34px);
+}
+.bestFive .sampleCard svg {
+  height: 33%;
+  width: 55%;
+}
+#river p {
+  color: var(--felt);
+  font-size: 15px;
+  font-weight: 600;
+}
+.riverNote {
+  font-size: 13px;
+  color: var(--sage);
+}
+#riverDetail {
+  font-size: 14px;
+  width: 100%;
+  height: 40px;
+}
+@media (min-width: 850px) {
+  #river {
+    top: 77px;
+  }
+}
+@media (max-height: 700px) and (max-width: 520px) {
+  .app {
+    grid-template-rows: calc(37.6% + var(--top) * 0.6 - var(--bottom) * 0.35) 1fr calc(
+        53px + var(--bottom)
+      );
+  }
+  .keypad {
+    gap: 6px;
+  }
+  .bank + .bank:before {
+    top: -3px;
+  }
+  .bankRows {
+    gap: 2px 3px;
+  }
+  .toolbar {
+    height: 41px;
+  }
+  .modes button {
+    min-height: 26px;
+  }
+  #river {
+    top: 41px;
+  }
+}
+@media (max-width: 350px) {
+  h1 span {
+    display: none;
+  }
+  .results .metric b {
+    font-size: 17px;
+  }
+  .results .summary b {
+    font-size: 15px;
+  }
+  .results .mainMetric b {
+    font-size: 21px;
+  }
+  .toolbar {
+    gap: 7px;
+  }
+  .situation .position {
+    flex-basis: 26%;
+  }
+}
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="s0" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1C12.6 7.8 2.6 11.1 2.6 19a7 7 0 0 0 12.4 4.2C14.7 26 13.7 28.6 11 31h10c-2.6-2.4-3.7-5-4-7.8A7 7 0 0 0 29.4 19C29.4 11.1 19.4 7.8 16 1Z"/></symbol>
+      <symbol id="s1" viewBox="0 0 32 32"><path fill="currentColor" d="M16 30C12 23.5 1.4 18.3 1.4 10.1A7.65 7.65 0 0 1 16 6.6a7.65 7.65 0 0 1 14.6 3.5C30.6 18.3 20 23.5 16 30Z"/></symbol>
+      <symbol id="s2" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0C13.3 5.4 8.5 11.1 3 16c5.5 4.9 10.3 10.6 13 16 2.7-5.4 7.5-11.1 13-16C23.5 11.1 18.7 5.4 16 0Z"/></symbol>
+      <symbol id="s3" viewBox="0 0 32 32"><path fill="currentColor" d="M14.7 22.6A7.25 7.25 0 1 1 10.6 12a7 7 0 1 1 10.8 0 7.25 7.25 0 1 1-4.1 10.6c.5 3.6 1.6 5.9 4.3 8.4H10.4c2.7-2.5 3.8-4.8 4.3-8.4Z"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1c0-3 3.2-5 7-5s7 2 7 5v1M16 5a3.4 3.4 0 0 1 0 6.5M18 14c2.6.6 4 2.7 4 5v1"/></symbol>
+      <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+      <symbol id="camera" viewBox="0 0 24 24"><path d="M3.8 6.8H7L8.8 4h6.4L17 6.8h3.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3.8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.1"/></symbol>
+      <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+      <symbol id="hidden" viewBox="0 0 24 24"><path d="m3 3 18 18M9.5 5.3A11 11 0 0 1 12 5c6.5 0 10 7 10 7s-.8 1.6-2.6 3.3m-3.8 3A11 11 0 0 1 12 19C5.5 19 2 12 2 12s1.1-2.7 4.5-5.5"/></symbol>
+      <symbol id="undoIcon" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12H9M9 4 4 9l5 5"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5Z"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="cards" viewBox="0 0 24 24"><rect x="9" y="5" width="12" height="16" rx="2"/><path d="m6 18-3.7-12A1.6 1.6 0 0 1 3.5 4L14 1.5M13 13h4m-2-2v4"/></symbol>
+      <symbol id="mark" viewBox="0 0 40 40">
+        <use href="#s0" x="0" y="0" width="40" height="40"/>
+        <path fill="#0c423a" d="m20 10 1.9 6.9L28 19l-6.1 1.9L20 28l-2-7.1-6-1.9 6-2.1Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main class="app">
+    <section class="felt" aria-label="当前牌桌">
+      <header>
+        <h1><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><em>River</em><span>德州副驾</span></h1>
+        <button id="table" class="subtle"><svg class="icon"><use href="#people"/></svg><span id="players"></span><svg class="icon tiny"><use href="#down"/></svg></button>
+        <button id="settings" class="iconButton" aria-label="牌桌设置"><svg class="icon"><use href="#tune"/></svg></button>
+      </header>
+      <div class="zone">
+        <div class="zoneHead heroHead"><button id="privacy" aria-label="隐藏手牌与分析">手牌 <svg class="icon"><use href="#eye"/></svg></button></div>
+        <div class="zoneHead boardHead"><span>公共牌</span><span id="street"></span></div>
+        <div class="slots hole" id="hole" aria-label="手牌"></div>
+        <div class="slots board" id="board" aria-label="公共牌"></div>
+      </div>
+      <div class="readout" aria-live="polite" aria-atomic="true" id="readout"></div>
+      <div class="situation" id="situation"></div>
+    </section>
+    <section class="picker" aria-label="选牌键盘">
+      <div class="toolbar">
+        <div role="group" aria-label="输入方式" class="modes"><button data-mode="tap" aria-pressed="true">单点</button><button data-mode="swipe" aria-pressed="false">滑选</button></div>
+        <span id="hint"></span>
+        <button id="undo"><svg class="icon"><use href="#undoIcon"/></svg>撤销</button>
+      </div>
+      <div id="river" hidden></div>
+      <div id="tap" class="keypad"></div>
+      <div id="swipe" class="swipePad" hidden>
+        <div class="directions" id="directions"></div>
+        <p id="swipeHelp">按住点数，向花色方向滑动后松手</p>
+        <div class="ranks" id="ranks"></div>
+      </div>
+    </section>
+    <footer>
+      <button id="photo" class="secondary"><svg class="icon"><use href="#camera"/></svg>拍翻牌</button>
+      <button id="fresh" class="primary">下一手 <svg class="icon"><use href="#next"/></svg></button>
+    </footer>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheetHeader"><h2 id="sheetTitle"></h2><button id="closeSheet" class="iconButton" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div id="content"></div>
+  </dialog>
+  <input type="file" id="shoot" accept="image/*" capture="environment" hidden>
+  <input type="file" id="album" accept="image/*" hidden>
+  <script>/**
+ * holdem-sim Ultra-Fast Browser Poker & Rational Tilt-Brake Engine
+ * Zero dependencies. Bitmask 5-7 card evaluator + range-weighted Monte Carlo +
+ * exact outs detector + board danger scanner + toggleable Tilt Brake.
+ *
+ * Card encoding: integer 0..51
+ *   rank = card >> 2  (0='2' .. 12='A')
+ *   suit = card & 3   (0='s', 1='h', 2='d', 3='c')
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.HoldemEngine = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const RANKS = '23456789TJQKA';
+  const SUITS = 'shdc';
+  const SUIT_SYMBOLS = ['♠', '♥', '♦', '♣'];
+  const CATEGORY_NAMES = ['高牌', '一对', '两对', '三条', '顺子', '同花', '葫芦', '四条', '同花顺'];
+
+  // ---------------------------------------------------------------------------
+  // Precomputed 13-bit rank mask lookup tables (size 8192, built in < 0.5ms)
+  // ---------------------------------------------------------------------------
+  const STRAIGHT_HIGH = new Uint8Array(8192);
+  const TOP1 = new Uint8Array(8192);
+  const TOP2_PACKED = new Uint32Array(8192);
+  const TOP3_PACKED = new Uint32Array(8192);
+  const TOP5_PACKED = new Uint32Array(8192);
+
+  (function buildTables() {
+    for (let mask = 0; mask < 8192; mask++) {
+      // Straight high: store 4..13 (5-high wheel = 4, A-high broadway = 13), else 0
+      let sh = 0;
+      for (let hi = 12; hi >= 4; hi--) {
+        const pat = 0x1f << (hi - 4);
+        if ((mask & pat) === pat) {
+          sh = hi + 1; // 5..13
+          break;
+        }
+      }
+      if (!sh && (mask & 0x100f) === 0x100f) {
+        sh = 4; // Wheel A-2-3-4-5
+      }
+      STRAIGHT_HIGH[mask] = sh;
+
+      // Top 1, 2, 3, 5 rank bits (each stored as rank+1 in 1..13)
+      let c = 0;
+      let t1 = 0, t2 = 0, t3 = 0, t5 = 0;
+      for (let r = 12; r >= 0; r--) {
+        if ((mask & (1 << r)) !== 0) {
+          const v = r + 1;
+          c++;
+          if (c === 1) t1 = v;
+          if (c <= 2) t2 = (t2 << 4) | v;
+          if (c <= 3) t3 = (t3 << 4) | v;
+          if (c <= 5) t5 = (t5 << 4) | v;
+          if (c === 5) break;
+        }
+      }
+      TOP1[mask] = t1;
+      // Align kickers into fixed bit positions
+      if (c === 1) { t2 <<= 4; t3 <<= 8; }
+      else if (c === 2) { t3 <<= 4; }
+      TOP2_PACKED[mask] = t2 << 8;  // bits 15..8
+      TOP3_PACKED[mask] = t3 << 4;  // bits 15..4
+      TOP5_PACKED[mask] = t5;       // bits 19..0
+    }
+  })();
+
+  // ---------------------------------------------------------------------------
+  // Canonical 169 starting hand rankings (identical to holdem/equity.py)
+  // ---------------------------------------------------------------------------
+  const HAND_RANKING_169 = [
+    'AA', 'KK', 'QQ', 'JJ', 'AKs', 'TT', 'AQs', 'KQs', 'AJs', 'AKo',
+    'KJs', 'ATs', 'QJs', '99', 'KTs', 'QTs', 'JTs', 'AQo', 'A9s', 'KQo',
+    '88', 'A8s', 'K9s', 'T9s', 'AJo', 'Q9s', 'J9s', 'A5s', 'A7s', '77',
+    'KJo', 'A4s', 'A6s', 'A3s', 'QJo', '98s', 'K8s', 'A2s', 'T8s', 'ATo',
+    '66', 'K7s', 'Q8s', 'J8s', '87s', 'KTo', 'K6s', 'QTo', '97s', 'K5s',
+    '55', 'JTo', '76s', 'K4s', 'Q7s', '86s', 'T7s', 'K3s', 'A9o', 'K2s',
+    '65s', 'Q6s', 'J7s', '44', '96s', '75s', 'Q5s', '54s', 'A8o', 'K9o',
+    '85s', 'Q4s', '64s', '33', 'T9o', 'Q3s', 'J6s', 'T6s', 'A7o', 'Q9o',
+    '53s', '74s', 'Q2s', '22', 'A5o', 'J9o', 'J5s', 'A6o', '95s', '63s',
+    'A4o', 'J4s', '43s', '84s', 'T5s', 'A3o', 'J3s', 'K8o', '52s', '98o',
+    'T4s', 'A2o', 'J2s', '73s', 'T8o', 'K7o', 'T3s', '42s', '87o', '94s',
+    'Q8o', '62s', 'T2s', 'K6o', 'J8o', '93s', '83s', '32s', 'K5o', '97o',
+    '92s', '72s', '82s', '76o', 'K4o', 'Q7o', '86o', 'K3o', 'T7o', '65o',
+    'K2o', 'Q6o', 'J7o', '75o', '54o', '96o', 'Q5o', '85o', 'Q4o', '64o',
+    'J6o', 'Q3o', 'T6o', '53o', '74o', 'Q2o', 'J5o', '95o', '63o', 'J4o',
+    '43o', '84o', 'T5o', 'J3o', '52o', 'T4o', 'J2o', '73o', 'T3o', '42o',
+    '94o', '62o', 'T2o', '93o', '83o', '32o', '92o', '82o', '72o',
+  ];
+
+  const HAND_PERCENTILE = Object.create(null);
+  (function buildPercentiles() {
+    let total = 0;
+    for (let i = 0; i < HAND_RANKING_169.length; i++) {
+      const code = HAND_RANKING_169[i];
+      const combos = code.length === 2 ? 6 : (code[2] === 's' ? 4 : 12);
+      total += combos;
+      HAND_PERCENTILE[code] = total / 1326.0;
+    }
+  })();
+
+  // Precomputed 52x52 pair percentile table for O(1) range lookup
+  const PAIR_PCT = new Float32Array(52 * 52);
+  (function buildPairPct() {
+    for (let c1 = 0; c1 < 52; c1++) {
+      for (let c2 = 0; c2 < 52; c2++) {
+        if (c1 === c2) continue;
+        const r1 = c1 >> 2, r2 = c2 >> 2;
+        const s1 = c1 & 3, s2 = c2 & 3;
+        let code;
+        if (r1 === r2) {
+          code = RANKS[r1] + RANKS[r2];
+        } else if (r1 > r2) {
+          code = RANKS[r1] + RANKS[r2] + (s1 === s2 ? 's' : 'o');
+        } else {
+          code = RANKS[r2] + RANKS[r1] + (s1 === s2 ? 's' : 'o');
+        }
+        PAIR_PCT[c1 * 52 + c2] = HAND_PERCENTILE[code];
+      }
+    }
+  })();
+
+  const OPP_RANGE_CUTOFF = {
+    tight: 0.22,
+    normal: 0.44,
+    loose: 0.72,
+    any: 1.0,
+  };
+
+  const TRAP_OFFSUIT_HANDS = new Set([
+    'A9o', 'A8o', 'A7o', 'A6o', 'A5o', 'A4o', 'A3o', 'A2o',
+    'K9o', 'K8o', 'K7o', 'K6o', 'K5o', 'K4o', 'K3o', 'K2o',
+    'Q9o', 'Q8o', 'Q7o', 'Q6o', 'J9o', 'J8o', 'J7o',
+  ]);
+
+  // ---------------------------------------------------------------------------
+  // Card helpers
+  // ---------------------------------------------------------------------------
+  function cardFromStr(str) {
+    const r = RANKS.indexOf(str[0]);
+    const s = SUITS.indexOf(str[1]);
+    if (r < 0 || s < 0) throw new Error('Invalid card: ' + str);
+    return (r << 2) | s;
+  }
+
+  function cardToStr(c) {
+    return RANKS[c >> 2] + SUITS[c & 3];
+  }
+
+  function cardDisplay(c) {
+    const r = c >> 2;
+    const s = c & 3;
+    return { rank: r === 8 ? '10' : RANKS[r], suit: SUIT_SYMBOLS[s], suitIdx: s, str: cardToStr(c) };
+  }
+
+  function canonicalHand(c1, c2) {
+    const r1 = c1 >> 2, r2 = c2 >> 2;
+    const s1 = c1 & 3, s2 = c2 & 3;
+    if (r1 === r2) return RANKS[r1] + RANKS[r2];
+    const hi = r1 > r2 ? r1 : r2;
+    const lo = r1 > r2 ? r2 : r1;
+    return RANKS[hi] + RANKS[lo] + (s1 === s2 ? 's' : 'o');
+  }
+
+  // ---------------------------------------------------------------------------
+  // Zero-allocation Bitmask Evaluator for 5, 6, or 7 cards (packed 24-bit score)
+  // ---------------------------------------------------------------------------
+  function eval5to7(cards, len) {
+    let s0 = 0, s1 = 0, s2 = 0, s3 = 0;
+    let sc0 = 0, sc1 = 0, sc2 = 0, sc3 = 0;
+    let m1 = 0, m2 = 0, m3 = 0, m4 = 0;
+
+    for (let i = 0; i < len; i++) {
+      const c = cards[i];
+      const bit = 1 << (c >> 2);
+      const suit = c & 3;
+      if (suit === 0) { s0 |= bit; sc0++; }
+      else if (suit === 1) { s1 |= bit; sc1++; }
+      else if (suit === 2) { s2 |= bit; sc2++; }
+      else { s3 |= bit; sc3++; }
+
+      m4 |= m3 & bit;
+      m3 |= m2 & bit;
+      m2 |= m1 & bit;
+      m1 |= bit;
+    }
+
+    const fMask = sc0 >= 5 ? s0 : (sc1 >= 5 ? s1 : (sc2 >= 5 ? s2 : (sc3 >= 5 ? s3 : 0)));
+    if (fMask) {
+      const sf = STRAIGHT_HIGH[fMask];
+      if (sf) return (8 << 20) | sf;
+    }
+
+    if (m4) {
+      const q = TOP1[m4];
+      const k = TOP1[m1 & ~m4];
+      return (7 << 20) | (q << 16) | (k << 12);
+    }
+
+    if (m3) {
+      const t = TOP1[m3];
+      const remPairs = m2 & ~(1 << (t - 1));
+      if (remPairs) {
+        const p = TOP1[remPairs];
+        return (6 << 20) | (t << 16) | (p << 12);
+      }
+    }
+
+    if (fMask) {
+      return (5 << 20) | TOP5_PACKED[fMask];
+    }
+
+    const st = STRAIGHT_HIGH[m1];
+    if (st) {
+      return (4 << 20) | st;
+    }
+
+    if (m3) {
+      const t = TOP1[m3];
+      return (3 << 20) | (t << 16) | TOP2_PACKED[m1 & ~m3];
+    }
+
+    if (m2) {
+      const p1 = TOP1[m2];
+      const restPairs = m2 & ~(1 << (p1 - 1));
+      if (restPairs) {
+        const p2 = TOP1[restPairs];
+        const k = TOP1[m1 & ~((1 << (p1 - 1)) | (1 << (p2 - 1)))];
+        return (2 << 20) | (p1 << 16) | (p2 << 12) | (k << 8);
+      }
+      return (1 << 20) | (p1 << 16) | TOP3_PACKED[m1 & ~m2];
+    }
+
+    return TOP5_PACKED[m1];
+  }
+
+  // Fast 7-card direct evaluator taking 7 integer arguments (zero array write for inner MC loop)
+  function eval7(c0, c1, c2, c3, c4, c5, c6) {
+    let s0 = 0, s1 = 0, s2 = 0, s3 = 0;
+    let sc0 = 0, sc1 = 0, sc2 = 0, sc3 = 0;
+    let m1 = 0, m2 = 0, m3 = 0, m4 = 0;
+    let b, u;
+
+    b = 1 << (c0 >> 2); u = c0 & 3;
+    if (u === 0) { s0 |= b; sc0++; } else if (u === 1) { s1 |= b; sc1++; } else if (u === 2) { s2 |= b; sc2++; } else { s3 |= b; sc3++; }
+    m1 = b;
+
+    b = 1 << (c1 >> 2); u = c1 & 3;
+    if (u === 0) { s0 |= b; sc0++; } else if (u === 1) { s1 |= b; sc1++; } else if (u === 2) { s2 |= b; sc2++; } else { s3 |= b; sc3++; }
+    m2 |= m1 & b; m1 |= b;
+
+    b = 1 << (c2 >> 2); u = c2 & 3;
+    if (u === 0) { s0 |= b; sc0++; } else if (u === 1) { s1 |= b; sc1++; } else if (u === 2) { s2 |= b; sc2++; } else { s3 |= b; sc3++; }
+    m3 |= m2 & b; m2 |= m1 & b; m1 |= b;
+
+    b = 1 << (c3 >> 2); u = c3 & 3;
+    if (u === 0) { s0 |= b; sc0++; } else if (u === 1) { s1 |= b; sc1++; } else if (u === 2) { s2 |= b; sc2++; } else { s3 |= b; sc3++; }
+    m4 |= m3 & b; m3 |= m2 & b; m2 |= m1 & b; m1 |= b;
+
+    b = 1 << (c4 >> 2); u = c4 & 3;
+    if (u === 0) { s0 |= b; sc0++; } else if (u === 1) { s1 |= b; sc1++; } else if (u === 2) { s2 |= b; sc2++; } else { s3 |= b; sc3++; }
+    m4 |= m3 & b; m3 |= m2 & b; m2 |= m1 & b; m1 |= b;
+
+    b = 1 << (c5 >> 2); u = c5 & 3;
+    if (u === 0) { s0 |= b; sc0++; } else if (u === 1) { s1 |= b; sc1++; } else if (u === 2) { s2 |= b; sc2++; } else { s3 |= b; sc3++; }
+    m4 |= m3 & b; m3 |= m2 & b; m2 |= m1 & b; m1 |= b;
+
+    b = 1 << (c6 >> 2); u = c6 & 3;
+    if (u === 0) { s0 |= b; sc0++; } else if (u === 1) { s1 |= b; sc1++; } else if (u === 2) { s2 |= b; sc2++; } else { s3 |= b; sc3++; }
+    m4 |= m3 & b; m3 |= m2 & b; m2 |= m1 & b; m1 |= b;
+
+    const fMask = sc0 >= 5 ? s0 : (sc1 >= 5 ? s1 : (sc2 >= 5 ? s2 : (sc3 >= 5 ? s3 : 0)));
+    if (fMask) {
+      const sf = STRAIGHT_HIGH[fMask];
+      if (sf) return (8 << 20) | sf;
+    }
+    if (m4) {
+      const q = TOP1[m4];
+      return (7 << 20) | (q << 16) | (TOP1[m1 & ~m4] << 12);
+    }
+    if (m3) {
+      const t = TOP1[m3];
+      const remPairs = m2 & ~(1 << (t - 1));
+      if (remPairs) return (6 << 20) | (t << 16) | (TOP1[remPairs] << 12);
+    }
+    if (fMask) return (5 << 20) | TOP5_PACKED[fMask];
+    const st = STRAIGHT_HIGH[m1];
+    if (st) return (4 << 20) | st;
+    if (m3) {
+      const t = TOP1[m3];
+      return (3 << 20) | (t << 16) | TOP2_PACKED[m1 & ~m3];
+    }
+    if (m2) {
+      const p1 = TOP1[m2];
+      const restPairs = m2 & ~(1 << (p1 - 1));
+      if (restPairs) {
+        const p2 = TOP1[restPairs];
+        return (2 << 20) | (p1 << 16) | (p2 << 12) | (TOP1[m1 & ~((1 << (p1 - 1)) | (1 << (p2 - 1)))] << 8);
+      }
+      return (1 << 20) | (p1 << 16) | TOP3_PACKED[m1 & ~m2];
+    }
+    return TOP5_PACKED[m1];
+  }
+
+  // Fast Mulberry32 PRNG (deterministic if seed provided, super fast)
+  function makeRng(seed) {
+    let a = (seed >>> 0) || ((Date.now() ^ (Math.random() * 0x100000000)) >>> 0);
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function airDropProb(oppRange, betRatio) {
+    if (betRatio <= 0 || oppRange === 'any') return 0;
+    if (oppRange === 'tight') return betRatio >= 0.67 ? 0.80 : 0.55;
+    if (oppRange === 'normal') return betRatio >= 1.0 ? 0.50 : (betRatio >= 0.5 ? 0.30 : 0.15);
+    if (oppRange === 'loose') return betRatio >= 1.0 ? 0.15 : 0;
+    return 0;
+  }
+
+  // Fast check whether opponent hand is pure air (or weak underpair on tight turn/river overbet)
+  const _tmpBuf = new Int32Array(7);
+  function isWeakForBet(c1, c2, board, bLen, maxBoardRank, tightOverbet) {
+    _tmpBuf[0] = c1;
+    _tmpBuf[1] = c2;
+    for (let i = 0; i < bLen; i++) _tmpBuf[2 + i] = board[i];
+    const score = eval5to7(_tmpBuf, bLen + 2);
+    const cat = score >> 20;
+    if (cat >= 2) return false;
+
+    // Check 4-card flush draw using opponent hole card when bLen < 5
+    let hasFD = false;
+    if (bLen < 5) {
+      let sc0 = 0, sc1 = 0, sc2 = 0, sc3 = 0;
+      const hs1 = c1 & 3, hs2 = c2 & 3;
+      for (let i = 0; i < bLen + 2; i++) {
+        const u = _tmpBuf[i] & 3;
+        if (u === 0) sc0++; else if (u === 1) sc1++; else if (u === 2) sc2++; else sc3++;
+      }
+      if ((sc0 === 4 && (hs1 === 0 || hs2 === 0)) ||
+          (sc1 === 4 && (hs1 === 1 || hs2 === 1)) ||
+          (sc2 === 4 && (hs1 === 2 || hs2 === 2)) ||
+          (sc3 === 4 && (hs1 === 3 || hs2 === 3))) {
+        hasFD = true;
+      }
+    }
+
+    if (cat === 0) return !hasFD;
+    if (tightOverbet && cat === 1) {
+      const pairRank = ((score >> 16) & 0xf) - 1; // 0..12
+      if (pairRank < maxBoardRank && !hasFD) return true;
+    }
+    return false;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Ultra-fast Range-Weighted Monte Carlo Equity (< 5ms for 2,400 sims)
+  // ---------------------------------------------------------------------------
+  function mcEquity(hole, board, nOpponents, opts) {
+    opts = opts || {};
+    const sims = opts.sims || 2400;
+    const oppRange = opts.oppRange || 'any';
+    const betRatio = opts.betRatio || 0;
+    const rng = opts.seed != null ? makeRng(opts.seed) : makeRng();
+
+    const bLen = board.length;
+    const needBoard = 5 - bLen;
+
+    // Build remaining deck
+    const used = new Uint8Array(52);
+    used[hole[0]] = 1;
+    used[hole[1]] = 1;
+    let maxBoardRank = -1;
+    for (let i = 0; i < bLen; i++) {
+      used[board[i]] = 1;
+      const r = board[i] >> 2;
+      if (r > maxBoardRank) maxBoardRank = r;
+    }
+
+    const deck = new Int32Array(52 - 2 - bLen);
+    let dLen = 0;
+    for (let c = 0; c < 52; c++) {
+      if (!used[c]) deck[dLen++] = c;
+    }
+
+    const nOpp = Math.max(1, Math.min(nOpponents, (dLen - needBoard) >> 1));
+    const cutoff = OPP_RANGE_CUTOFF[oppRange] || 1.0;
+    const useRange = cutoff < 0.999;
+
+    // Pre-filter range combos (packed into two Int32Arrays for cache speed)
+    let poolA = null, poolB = null, poolLen = 0;
+    if (useRange) {
+      const maxCombos = (dLen * (dLen - 1)) >> 1;
+      poolA = new Int32Array(maxCombos);
+      poolB = new Int32Array(maxCombos);
+      for (let i = 0; i < dLen; i++) {
+        const c1 = deck[i];
+        const row = c1 * 52;
+        for (let j = i + 1; j < dLen; j++) {
+          const c2 = deck[j];
+          if (PAIR_PCT[row + c2] <= cutoff) {
+            poolA[poolLen] = c1;
+            poolB[poolLen] = c2;
+            poolLen++;
+          }
+        }
+      }
+    }
+
+    const airDrop = bLen >= 3 ? airDropProb(oppRange, betRatio) : 0;
+    const tightOverbet = oppRange === 'tight' && betRatio >= 1.2 && bLen >= 4;
+    const h0 = hole[0], h1 = hole[1];
+    const oppA = new Int32Array(nOpp);
+    const oppB = new Int32Array(nOpp);
+    const oppScores = new Int32Array(nOpp);
+    const iterUsed = new Uint8Array(52);
+    const fullB = new Int32Array(5);
+    for (let i = 0; i < bLen; i++) fullB[i] = board[i];
+
+    let wins = 0;
+    const needDraw = needBoard + 2 * nOpp;
+
+    for (let s = 0; s < sims; s++) {
+      if (!useRange || poolLen === 0) {
+        // Partial Fisher-Yates on deck for O(needDraw) zero-alloc sampling
+        for (let k = 0; k < needDraw; k++) {
+          const j = k + ((rng() * (dLen - k)) | 0);
+          const tmp = deck[k];
+          deck[k] = deck[j];
+          deck[j] = tmp;
+        }
+        for (let k = 0; k < needBoard; k++) fullB[bLen + k] = deck[k];
+        for (let k = 0; k < nOpp; k++) {
+          oppA[k] = deck[needBoard + 2 * k];
+          oppB[k] = deck[needBoard + 2 * k + 1];
+        }
+      } else {
+        // Range-weighted opponent sampling + deck draw for remaining board cards
+        let pickedCount = 0;
+        for (let o = 0; o < nOpp; o++) {
+          const applyCond = o === 0 && airDrop > 0;
+          const tries = applyCond ? 16 : 20;
+          let found = false;
+          for (let t = 0; t < tries; t++) {
+            const idx = (rng() * poolLen) | 0;
+            const c1 = poolA[idx], c2 = poolB[idx];
+            if (!iterUsed[c1] && !iterUsed[c2]) {
+              if (applyCond && rng() < airDrop && isWeakForBet(c1, c2, board, bLen, maxBoardRank, tightOverbet)) {
+                continue;
+              }
+              oppA[o] = c1;
+              oppB[o] = c2;
+              iterUsed[c1] = 1;
+              iterUsed[c2] = 1;
+              found = true;
+              pickedCount += 2;
+              break;
+            }
+          }
+          if (!found) {
+            // Fallback to two unused deck cards
+            let a = -1, b = -1;
+            while (a < 0) {
+              const cand = deck[(rng() * dLen) | 0];
+              if (!iterUsed[cand]) { a = cand; iterUsed[cand] = 1; }
+            }
+            while (b < 0) {
+              const cand = deck[(rng() * dLen) | 0];
+              if (!iterUsed[cand]) { b = cand; iterUsed[cand] = 1; }
+            }
+            oppA[o] = a;
+            oppB[o] = b;
+            pickedCount += 2;
+          }
+        }
+        // Draw remaining board cards
+        for (let k = 0; k < needBoard; k++) {
+          let card = -1;
+          while (card < 0) {
+            const cand = deck[(rng() * dLen) | 0];
+            if (!iterUsed[cand]) {
+              card = cand;
+              iterUsed[cand] = 1;
+            }
+          }
+          fullB[bLen + k] = card;
+        }
+        // Reset iterUsed (O(picked) instead of clearing all 52!)
+        for (let o = 0; o < nOpp; o++) {
+          iterUsed[oppA[o]] = 0;
+          iterUsed[oppB[o]] = 0;
+        }
+        for (let k = 0; k < needBoard; k++) {
+          iterUsed[fullB[bLen + k]] = 0;
+        }
+      }
+
+      const b0 = fullB[0], b1 = fullB[1], b2 = fullB[2], b3 = fullB[3], b4 = fullB[4];
+      const me = eval7(h0, h1, b0, b1, b2, b3, b4);
+      let bestOpp = -1;
+      for (let o = 0; o < nOpp; o++) {
+        const sc = eval7(oppA[o], oppB[o], b0, b1, b2, b3, b4);
+        oppScores[o] = sc;
+        if (sc > bestOpp) bestOpp = sc;
+      }
+
+      if (me > bestOpp) {
+        wins += 1;
+      } else if (me === bestOpp) {
+        let tied = 1;
+        for (let o = 0; o < nOpp; o++) {
+          if (oppScores[o] === me) tied++;
+        }
+        wins += 1 / tied;
+      }
+    }
+
+    return wins / sims;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Exact 1-Card Outs & Draw Detector (Flop / Turn)
+  // ---------------------------------------------------------------------------
+  function detectDraws(hole, board) {
+    const bLen = board.length;
+    if (bLen !== 3 && bLen !== 4) {
+      return { outs: 0, strongOuts: 0, overcardOuts: 0, hitNext: 0, hitRiver: 0, labels: [], outCards: [] };
+    }
+
+    const used = new Uint8Array(52);
+    used[hole[0]] = 1;
+    used[hole[1]] = 1;
+    let maxBoardRank = -1;
+    for (let i = 0; i < bLen; i++) {
+      used[board[i]] = 1;
+      const r = board[i] >> 2;
+      if (r > maxBoardRank) maxBoardRank = r;
+    }
+
+    const curBuf = new Int32Array(bLen + 2);
+    curBuf[0] = hole[0];
+    curBuf[1] = hole[1];
+    for (let i = 0; i < bLen; i++) curBuf[2 + i] = board[i];
+    const curScore = eval5to7(curBuf, bLen + 2);
+    const curCat = curScore >> 20;
+
+    const hr0 = hole[0] >> 2, hr1 = hole[1] >> 2;
+    const hs0 = hole[0] & 3, hs1 = hole[1] & 3;
+    const nextBuf = new Int32Array(bLen + 3);
+    nextBuf[0] = hole[0];
+    nextBuf[1] = hole[1];
+    for (let i = 0; i < bLen; i++) nextBuf[2 + i] = board[i];
+    const boardOnlyBuf = new Int32Array(5);
+
+    const strongOuts = [];
+    const overcardOuts = [];
+    let nFlush = 0, nStraight = 0;
+    let remCount = 0;
+
+    for (let c = 0; c < 52; c++) {
+      if (used[c]) continue;
+      remCount++;
+      nextBuf[2 + bLen] = c;
+      const newScore = eval5to7(nextBuf, bLen + 3);
+      const newCat = newScore >> 20;
+      if (newCat <= curCat) continue;
+
+      if (bLen === 4) {
+        for (let i = 0; i < 4; i++) boardOnlyBuf[i] = board[i];
+        boardOnlyBuf[4] = c;
+        if (newScore <= eval5to7(boardOnlyBuf, 5)) continue;
+      }
+
+      const cr = c >> 2;
+      if (newCat === 5 || newCat === 8) {
+        let sc = [0, 0, 0, 0];
+        for (let i = 0; i < bLen + 3; i++) sc[nextBuf[i] & 3]++;
+        let fSuit = -1;
+        for (let u = 0; u < 4; u++) if (sc[u] >= 5) fSuit = u;
+        if (fSuit >= 0 && (fSuit === hs0 || fSuit === hs1)) {
+          strongOuts.push(c);
+          nFlush++;
+        }
+      } else if (newCat === 4) {
+        let bMask = 0;
+        for (let i = 0; i < bLen; i++) bMask |= 1 << (board[i] >> 2);
+        bMask |= 1 << cr;
+        if (((1 << hr0) & ~bMask) || ((1 << hr1) & ~bMask)) {
+          strongOuts.push(c);
+          nStraight++;
+        }
+      } else if (newCat >= 6) {
+        let touchesHole = (cr === hr0 || cr === hr1);
+        for (let i = 0; i < bLen && !touchesHole; i++) {
+          const br = board[i] >> 2;
+          if (br === hr0 || br === hr1) touchesHole = true;
+        }
+        if (touchesHole) strongOuts.push(c);
+      } else if (newCat === 3 || newCat === 2) {
+        if (cr === hr0 || cr === hr1) strongOuts.push(c);
+      } else if (newCat === 1 && curCat === 0) {
+        if ((cr === hr0 || cr === hr1) && cr > maxBoardRank) {
+          overcardOuts.push(c);
+        }
+      }
+    }
+
+    const labels = [];
+    if (nFlush >= 9 && nStraight >= 4) {
+      labels.push('超级组合听牌（同花+顺子）');
+    } else {
+      if (nFlush >= 9) labels.push('同花听牌（9张补牌）');
+      if (nStraight >= 8) labels.push('两头顺听牌（8张补牌）');
+      else if (nStraight >= 4) labels.push('卡顺听牌（4张补牌）');
+    }
+
+    if (bLen === 3 && nFlush === 0) {
+      const sc = [0, 0, 0, 0];
+      for (let i = 0; i < 5; i++) sc[curBuf[i] & 3]++;
+      if ((sc[hs0] === 3) || (sc[hs1] === 3)) {
+        labels.push('后门同花听牌');
+      }
+    }
+
+    if (overcardOuts.length > 0 && curCat === 0) {
+      labels.push('高牌成顶对补牌（' + overcardOuts.length + '张）');
+    }
+
+    const outSet = new Set(strongOuts);
+    if (curCat === 0) {
+      for (let i = 0; i < overcardOuts.length; i++) outSet.add(overcardOuts[i]);
+    }
+    const outCards = Array.from(outSet);
+    const o = outCards.length;
+    const hitNext = remCount > 0 ? o / remCount : 0;
+    const hitRiver = (bLen === 3 && remCount > 1)
+      ? 1 - ((remCount - o) / remCount) * ((remCount - 1 - o) / (remCount - 1))
+      : hitNext;
+
+    return {
+      outs: o,
+      strongOuts: strongOuts.length,
+      overcardOuts: overcardOuts.length,
+      hitNext,
+      hitRiver,
+      labels,
+      outCards,
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Board Texture & Danger Scanner
+  // ---------------------------------------------------------------------------
+  function analyzeBoardDanger(hole, board) {
+    const bLen = board.length;
+    if (bLen < 3) return { level: 'low', tags: [], warnings: [] };
+
+    const sc = [0, 0, 0, 0];
+    const rc = new Uint8Array(13);
+    let rMask = 0;
+    for (let i = 0; i < bLen; i++) {
+      sc[board[i] & 3]++;
+      const r = board[i] >> 2;
+      rc[r]++;
+      rMask |= 1 << r;
+    }
+    const maxSuit = Math.max(sc[0], sc[1], sc[2], sc[3]);
+    let maxRC = 0;
+    for (let r = 0; r < 13; r++) if (rc[r] > maxRC) maxRC = rc[r];
+
+    const buf = new Int32Array(bLen + 2);
+    buf[0] = hole[0]; buf[1] = hole[1];
+    for (let i = 0; i < bLen; i++) buf[2 + i] = board[i];
+    const curCat = eval5to7(buf, bLen + 2) >> 20;
+
+    // Max distinct board ranks inside any 5-rank straight window
+    let extMask = rMask << 1;
+    if (rMask & (1 << 12)) extMask |= 1; // Ace as low
+    let maxWin = 0;
+    for (let lo = 0; lo <= 9; lo++) {
+      let w = (extMask >> lo) & 0x1f;
+      let cnt = 0;
+      while (w) { cnt += w & 1; w >>= 1; }
+      if (cnt > maxWin) maxWin = cnt;
+    }
+
+    const tags = [];
+    const warnings = [];
+    let dangerScore = 0;
+
+    if (maxSuit >= 4) {
+      tags.push('四张同花面');
+      dangerScore += 3;
+      if (curCat < 5) warnings.push('桌面已有4张同花，没拿高张同花时面对下注极度危险。');
+    } else if (maxSuit === 3) {
+      tags.push('三张同花面');
+      dangerScore += 2;
+      if (curCat < 5) warnings.push('桌面已可能成同花，单对/两对面对重注务必警惕。');
+    } else if (maxSuit === 2 && bLen < 5) {
+      tags.push('听花面');
+      dangerScore += 1;
+    }
+
+    if (maxWin >= 4) {
+      tags.push('四张连顺面');
+      dangerScore += 3;
+      if (curCat < 4) warnings.push('桌面4张连顺（任意单张即成顺），非顺子/葫芦切忌硬跟重注。');
+    } else if (maxWin === 3) {
+      tags.push('成顺可能面');
+      dangerScore += 1;
+      if (curCat <= 1) warnings.push('公共牌结构相连，顺子与两对组合多，别迷恋单对。');
+    }
+
+    if (maxRC >= 3) {
+      tags.push('桌面公三条');
+      dangerScore += 3;
+      if (curCat < 6) warnings.push('桌面已有公三条，高张口袋对或暗张随时构成葫芦/四条。');
+    } else if (maxRC === 2) {
+      tags.push('桌面公对');
+      dangerScore += 1;
+      if (curCat < 6) warnings.push('桌面有公对，警惕对手三条或葫芦。');
+    }
+
+    if (tags.length === 0) tags.push('干燥面');
+    const level = dangerScore >= 3 ? 'high' : (dangerScore >= 2 ? 'medium' : 'low');
+    return { level, tags, warnings };
+  }
+
+  function potOddsFromRatio(r) {
+    return r > 0 ? r / (1 + 2 * r) : 0;
+  }
+
+  function positionsForTableSize(n) {
+    if (n <= 2) return ['BTN', 'BB'];
+    if (n === 3) return ['BTN', 'SB', 'BB'];
+    if (n === 4) return ['CO', 'BTN', 'SB', 'BB'];
+    if (n === 5) return ['UTG', 'CO', 'BTN', 'SB', 'BB'];
+    if (n === 6) return ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
+    return ['UTG', 'MP', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
+  }
+
+  // ---------------------------------------------------------------------------
+  // Preflop Verdict (Short-handed 2-9 max aware + Tilt Brake)
+  // ---------------------------------------------------------------------------
+  function preflopVerdict(hole, tableSize, position, facing, tiltBrake) {
+    const code = canonicalHand(hole[0], hole[1]);
+    const pct = HAND_PERCENTILE[code];
+    const isTrap = TRAP_OFFSUIT_HANDS.has(code);
+
+    const shortBonus = tableSize <= 4 ? 0.07 : (tableSize === 5 ? 0.04 : (tableSize === 6 ? 0.0 : -0.04));
+    const openMap = { UTG: 0.19, MP: 0.24, HJ: 0.27, CO: 0.34, BTN: 0.46, SB: 0.40, BB: 0.55 };
+    const callMap = { UTG: 0.14, MP: 0.17, HJ: 0.20, CO: 0.24, BTN: 0.31, SB: 0.22, BB: 0.36 };
+    const posOpen = (openMap[position] || 0.30) + shortBonus;
+    const posCall = (callMap[position] || 0.22) + shortBonus * 0.7;
+    const pos3Bet = 0.10 + (tableSize <= 5 ? 0.02 : 0.0);
+
+    let tier = 'D 垃圾牌';
+    if (pct <= 0.06) tier = 'S 顶级强牌';
+    else if (pct <= 0.16) tier = 'A 优质强牌';
+    else if (pct <= 0.32) tier = 'B 可玩好牌';
+    else if (pct <= 0.52) tier = 'C 边缘偷盲牌';
+
+    const brakeShift = tiltBrake ? 0.08 : 0;
+    let verdict, tone, title, brakeTriggered = false;
+    const reasons = [];
+
+    if (facing === '3bet') {
+      const baseT = pos3Bet;
+      const effT = Math.max(0.04, baseT - brakeShift * 0.5);
+      if (pct <= 0.045) {
+        verdict = 'raise'; tone = 'gold'; title = '强牌 · 反加/全下价值';
+        reasons.push(code + ' 属于 ' + tier + '（前 ' + Math.round(pct * 100) + '%），面对大加注具备强价值，无需退缩。');
+      } else if (pct <= effT) {
+        verdict = 'call'; tone = 'green'; title = '可留 · 稳健防守跟注';
+        reasons.push(code + ' 位于前 ' + Math.round(pct * 100) + '%，' + tableSize + '人桌面对 3-Bet 可稳健跟注看翻牌。');
+      } else {
+        if (tiltBrake && pct <= baseT) brakeTriggered = true;
+        verdict = 'fold'; tone = 'red';
+        title = brakeTriggered ? '🛡️ 刹车拦截 · 建议走' : '建议走 · 果断弃牌';
+        reasons.push('面对翻前 3-Bet/大加注，' + code + '（前 ' + Math.round(pct * 100) + '%）明显落后强牌范围，硬跟易陷入大底池失血。');
+      }
+    } else if (facing === 'raise') {
+      const baseT = posCall;
+      const effT = Math.max(0.06, baseT - brakeShift);
+      if (pct <= 0.085) {
+        verdict = 'raise'; tone = 'gold'; title = '强牌 · 建议 3-Bet 加注';
+        reasons.push(code + ' 属于 ' + tier + '（前 ' + Math.round(pct * 100) + '%），建议主动再加注隔离对手拿价值。');
+      } else if (pct <= effT && !(tiltBrake && isTrap)) {
+        verdict = 'call'; tone = 'green'; title = '可留 · 跟注看翻牌';
+        reasons.push(tableSize + '人桌 ' + position + ' 位拿 ' + code + '（前 ' + Math.round(pct * 100) + '%），面对普通加注可跟注。');
+      } else if (pct <= baseT + 0.05 && !tiltBrake && !isTrap) {
+        verdict = 'caution'; tone = 'amber'; title = '边缘 · 谨慎留';
+        reasons.push(code + ' 处于跟注边缘；仅在对手较松时考虑跟注，拿不准直接弃牌最省心。');
+      } else {
+        if (tiltBrake && (pct <= baseT + 0.05 || isTrap)) brakeTriggered = true;
+        verdict = 'fold'; tone = 'red';
+        title = brakeTriggered ? '🛡️ 刹车拦截 · 建议走' : '建议走 · 果断弃牌';
+        if (isTrap) {
+          reasons.push(code + ' 是典型“易被大踢脚压制的陷阱牌”，面对加注即便翻牌中顶对也极易输大底池。');
+        } else {
+          reasons.push(code + '（前 ' + Math.round(pct * 100) + '%）在 ' + position + ' 位面对加注胜率不足，果断弃牌等下一把。');
+        }
+      }
+    } else {
+      const baseT = posOpen;
+      const effT = Math.max(0.08, baseT - brakeShift);
+      if (pct <= 0.14) {
+        verdict = 'raise'; tone = 'gold'; title = '强牌 · 主动加注入池';
+        reasons.push(code + ' 属于 ' + tier + '（前 ' + Math.round(pct * 100) + '%），建议主动加注 2.5–3.5 倍大盲拿价值。');
+      } else if (pct <= effT && !(tiltBrake && isTrap && (position === 'UTG' || position === 'MP' || position === 'HJ'))) {
+        verdict = 'raise'; tone = 'green'; title = '可留 · 推荐加注入池';
+        reasons.push(tableSize + '人短桌 ' + position + ' 位拿 ' + code + '（前 ' + Math.round(pct * 100) + '%）完全可玩，主动加注优于平跟溜池。');
+      } else if (pct <= baseT + 0.07 && !tiltBrake) {
+        verdict = 'caution'; tone = 'amber'; title = '边缘 · 视桌风决定';
+        reasons.push(code + ' 处于入池边缘；若后位爱加注建议弃牌，若全桌爱便宜看牌可轻度入池。');
+      } else {
+        if (tiltBrake && pct <= baseT + 0.07) brakeTriggered = true;
+        verdict = 'fold'; tone = 'red';
+        title = brakeTriggered ? '🛡️ 刹车拦截 · 建议走' : '建议走 · 忍住别玩';
+        reasons.push('朋友局最怕无聊手痒入池：' + code + '（前 ' + Math.round(pct * 100) + '%）长期期望为负，直接弃牌省筹码。');
+      }
+    }
+
+    if (isTrap && verdict !== 'fold') {
+      reasons.push('⚠️ 提醒：' + code + ' 不同花大高牌在多人底池易被更大踢脚压制，翻牌仅中单对切勿上头。');
+    }
+    if (tiltBrake) {
+      reasons.push('🛡️ 上头刹车已开启：已自动收紧翻前范围，拒绝无聊入池与陷阱牌。');
+    }
+
+    return { verdict, verdictTone: tone, verdictTitle: title, brakeTriggered, preflopCode: code, preflopTier: tier, preflopPct: pct, isTrapHand: isTrap, reasons };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Unified Spot Analyzer (returns complete decision payload + timing in ms)
+  // ---------------------------------------------------------------------------
+  function analyzeSpot(cfg) {
+    const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    const hole = cfg.hole.map(function (c) { return typeof c === 'string' ? cardFromStr(c) : c; });
+    const board = (cfg.board || []).map(function (c) { return typeof c === 'string' ? cardFromStr(c) : c; });
+    const tableSize = Math.max(2, Math.min(9, cfg.tableSize || 5));
+    const position = cfg.position || 'BTN';
+    const activeOpponents = Math.max(1, Math.min(cfg.activeOpponents || 1, tableSize - 1));
+    const oppStyle = cfg.oppStyle || 'normal';
+    const betMode = cfg.betMode || 'ratio';
+    const betRatio = cfg.betRatio != null ? cfg.betRatio : 0.5;
+    const pot = Number(cfg.pot) || 0;
+    const toCall = Number(cfg.toCall) || 0;
+    const preflopFacing = cfg.preflopFacing || 'unopened';
+    const tiltBrake = !!cfg.tiltBrake;
+    const sims = cfg.sims || 2400;
+
+    let potOdds = 0, facingBet = false, effRatio = 0;
+    if (board.length > 0) {
+      if (betMode === 'exact' && toCall > 0 && pot >= 0) {
+        potOdds = toCall / (pot + toCall);
+        facingBet = true;
+        effRatio = pot > 0 ? toCall / pot : 2.0;
+      } else if (betMode === 'ratio' && betRatio > 0) {
+        potOdds = potOddsFromRatio(betRatio);
+        facingBet = true;
+        effRatio = betRatio;
+      }
+    }
+
+    const eq = mcEquity(hole, board, activeOpponents, {
+      sims: sims,
+      oppRange: oppStyle,
+      betRatio: effRatio,
+      seed: cfg.seed,
+    });
+
+    if (board.length === 0) {
+      const pf = preflopVerdict(hole, tableSize, position, preflopFacing, tiltBrake);
+      const ms = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
+      return Object.assign({
+        street: 'preflop',
+        handName: pf.preflopCode,
+        handCategory: -1,
+        equity: eq,
+        tightEquity: null,
+        potOdds: 0,
+        requiredEquity: 0,
+        evPer100: null,
+        exactEv: null,
+        draws: { outs: 0, strongOuts: 0, overcardOuts: 0, hitNext: 0, hitRiver: 0, labels: [], outCards: [] },
+        dangers: { level: 'low', tags: [], warnings: [] },
+        tiltBrake: tiltBrake,
+        computeMs: Math.round(ms * 10) / 10,
+      }, pf);
+    }
+
+    const street = board.length === 3 ? 'flop' : (board.length === 4 ? 'turn' : 'river');
+    const allBuf = new Int32Array(board.length + 2);
+    allBuf[0] = hole[0]; allBuf[1] = hole[1];
+    for (let i = 0; i < board.length; i++) allBuf[2 + i] = board[i];
+    const curCat = eval5to7(allBuf, board.length + 2) >> 20;
+    const curName = CATEGORY_NAMES[curCat];
+    const draws = detectDraws(hole, board);
+    const dangers = analyzeBoardDanger(hole, board);
+
+    let tightEq = null;
+    if (oppStyle !== 'tight' && facingBet && effRatio >= 0.67) {
+      tightEq = mcEquity(hole, board, activeOpponents, {
+        sims: Math.min(sims, 1000),
+        oppRange: 'tight',
+        betRatio: effRatio,
+        seed: cfg.seed != null ? cfg.seed + 1 : undefined,
+      });
+    }
+
+    const baseBuffer = 0.02;
+    let brakeExtra = tiltBrake ? 0.05 : 0;
+    if (tiltBrake && dangers.level === 'high' && curCat <= 1) {
+      brakeExtra += 0.03;
+    }
+    const requiredEq = facingBet ? Math.min(0.95, potOdds + baseBuffer + brakeExtra) : 0;
+    const normalReq = facingBet ? Math.min(0.95, potOdds + baseBuffer) : 0;
+    const evPer100 = (facingBet && potOdds > 0) ? Math.round(1000 * (eq / potOdds - 1)) / 10 : null;
+    const exactEv = (betMode === 'exact' && facingBet) ? Math.round(10 * (eq * (pot + toCall) - toCall)) / 10 : null;
+
+    const reasons = [];
+    let verdict, tone, title, brakeTriggered = false;
+
+    if (!facingBet) {
+      if (eq >= 0.68) {
+        verdict = 'raise'; tone = 'gold'; title = '强牌 · 建议主动价值下注';
+        const sz = dangers.level !== 'low'
+          ? '2/3–满池（牌面潮湿，防止对手便宜买听牌）'
+          : '1/3–半池（干燥面诱导对手跟注拿价值）';
+        reasons.push('当前【' + curName + '】预估胜率 ' + (eq * 100).toFixed(1) + '%，显著领先对手范围，建议下注 ' + sz + '。');
+      } else if (eq >= 0.50) {
+        verdict = 'call'; tone = 'green'; title = '小优 · 可试探下注或过牌控池';
+        reasons.push('当前【' + curName + '】胜率 ' + (eq * 100).toFixed(1) + '% 略占优，可打 1/3 池拿薄价值，或稳健过牌控池。');
+      } else if (draws.outs >= 8 && street !== 'river' && !tiltBrake) {
+        verdict = 'caution'; tone = 'amber'; title = '强听牌 · 免费看牌或轻度半诈唬';
+        reasons.push('当前有 ' + draws.outs + ' 张补牌（下张命中 ' + Math.round(draws.hitNext * 100) + '%），免费看牌最稳，也可小注半诈唬。');
+      } else {
+        verdict = 'check'; tone = 'blue'; title = '免费过牌 · 控池看下一张';
+        reasons.push('无需投入筹码即可看下一张，直接过牌是最理性的选择，切勿手痒乱下注。');
+      }
+    } else {
+      if (tiltBrake && effRatio >= 1.5 && curCat <= 1 && eq < requiredEq + 0.06) {
+        verdict = 'fold'; tone = 'red'; title = '🛡️ 刹车拦截 · 拒跟超池大注';
+        brakeTriggered = true;
+        reasons.push('你当前只是【' + curName + '】，面对超池/全下重注且已开启上头刹车，严禁情绪化“抓偷鸡”。');
+      } else if (eq >= 0.70 && eq >= requiredEq + 0.12) {
+        verdict = 'raise'; tone = 'gold'; title = '强牌 · 稳留并考虑价值加注';
+        reasons.push('【' + curName + '】预估胜率 ' + (eq * 100).toFixed(1) + '% 远超回本线 ' + (potOdds * 100).toFixed(1) + '%，不仅稳留，还适合加注拿价值。');
+      } else if (eq >= requiredEq + 0.04) {
+        verdict = 'call'; tone = 'green'; title = '建议留 · 正 EV 跟注';
+        reasons.push('预估胜率 ' + (eq * 100).toFixed(1) + '% 明确高于回本门槛 ' + (potOdds * 100).toFixed(1) + '%，属于长期正期望跟注。');
+      } else if (eq >= requiredEq - 0.02) {
+        verdict = 'caution'; tone = 'amber'; title = '边缘 · 谨慎留';
+        reasons.push('预估胜率 ' + (eq * 100).toFixed(1) + '% 贴近安全线 ' + (requiredEq * 100).toFixed(1) + '%，仅在听牌好或对手极爱偷鸡时考虑跟注。');
+      } else {
+        if (tiltBrake && eq >= normalReq - 0.02) brakeTriggered = true;
+        verdict = 'fold'; tone = 'red';
+        title = brakeTriggered ? '🛡️ 刹车拦截 · 建议走' : '建议走 · 负 EV 弃牌';
+        if (evPer100 !== null && evPer100 < 0) {
+          reasons.push('回本需 ' + (potOdds * 100).toFixed(1) + '% 胜率，当前仅约 ' + (eq * 100).toFixed(1) + '%——每跟 100 筹码，长期期望倒贴 ' + Math.abs(Math.round(evPer100)) + ' 筹码。');
+        } else {
+          reasons.push('预估胜率 ' + (eq * 100).toFixed(1) + '% 低于安全底线 ' + (requiredEq * 100).toFixed(1) + '%，理性选择是果断止损弃牌。');
+        }
+        reasons.push('沉没成本提醒：前面投进底池的筹码已经不属于你了，只看此刻再掏这笔钱值不值。');
+      }
+    }
+
+    if (draws.outs > 0 && street !== 'river') {
+      const hitTxt = '下张 ' + Math.round(draws.hitNext * 100) + '%' + (street === 'flop' ? (' / 到河牌 ' + Math.round(draws.hitRiver * 100) + '%') : '');
+      reasons.push('听牌补牌：约 ' + draws.outs + ' 张（' + hitTxt + '）。');
+    }
+
+    if (tightEq !== null && (eq - tightEq) >= 0.09) {
+      reasons.push('⚠️ 范围警示：若这位朋友此时只拿强牌重注，你的胜率会骤降至约 ' + (tightEq * 100).toFixed(1) + '%。');
+    }
+
+    for (let i = 0; i < Math.min(2, dangers.warnings.length); i++) {
+      reasons.push(dangers.warnings[i]);
+    }
+
+    if (tiltBrake && facingBet) {
+      reasons.push('🛡️ 上头刹车已生效：安全门槛已自动上调至底池赔率 +' + Math.round((baseBuffer + brakeExtra) * 100) + '%。');
+    }
+
+    const ms = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
+    const code = canonicalHand(hole[0], hole[1]);
+
+    return {
+      street: street,
+      handName: curName,
+      handCategory: curCat,
+      equity: eq,
+      tightEquity: tightEq,
+      potOdds: potOdds,
+      requiredEquity: requiredEq,
+      evPer100: evPer100,
+      exactEv: exactEv,
+      draws: draws,
+      dangers: dangers,
+      verdict: verdict,
+      verdictTone: tone,
+      verdictTitle: title,
+      brakeTriggered: brakeTriggered,
+      tiltBrake: tiltBrake,
+      preflopCode: code,
+      preflopTier: null,
+      preflopPct: HAND_PERCENTILE[code],
+      isTrapHand: TRAP_OFFSUIT_HANDS.has(code),
+      reasons: reasons,
+      computeMs: Math.round(ms * 10) / 10,
+    };
+  }
+
+  return {
+    RANKS: RANKS,
+    SUITS: SUITS,
+    SUIT_SYMBOLS: SUIT_SYMBOLS,
+    CATEGORY_NAMES: CATEGORY_NAMES,
+    HAND_RANKING_169: HAND_RANKING_169,
+    HAND_PERCENTILE: HAND_PERCENTILE,
+    cardFromStr: cardFromStr,
+    cardToStr: cardToStr,
+    cardDisplay: cardDisplay,
+    canonicalHand: canonicalHand,
+    eval5to7: eval5to7,
+    eval7: eval7,
+    mcEquity: mcEquity,
+    detectDraws: detectDraws,
+    analyzeBoardDanger: analyzeBoardDanger,
+    potOddsFromRatio: potOddsFromRatio,
+    positionsForTableSize: positionsForTableSize,
+    analyzeSpot: analyzeSpot,
+  };
+});
+</script>
+  <script>/**
+ * Offline flop reader for three upright, separate light cards on dark felt.
+ * It uses the two opposite corner indices, with no server, persistence or model.
+ * Ambiguous glyphs stay unresolved. The user must review all three cards.
+ */
+window.FlopReader = (() => {
+  "use strict";
+  const E = window.HoldemEngine;
+  const canvas = (width, height) => {
+    const c = document.createElement("canvas");
+    c.width = width;
+    c.height = height;
+    return c;
+  };
+  // 8-connected component labeling on a binary mask. Only retain plausible blobs.
+  function components(mask, w, h, minPixels) {
+    const todo = new Int32Array(w * h);
+    const found = [];
+    for (let p = 0; p < mask.length; p++) {
+      if (!mask[p]) continue;
+      let l = w,
+        r = -1,
+        t = h,
+        b = -1,
+        head = 0,
+        n = 1;
+      todo[0] = p;
+      mask[p] = 0;
+      while (head < n) {
+        const i = todo[head++],
+          x = i % w,
+          y = (i / w) | 0;
+        l = Math.min(l, x);
+        r = Math.max(r, x);
+        t = Math.min(t, y);
+        b = Math.max(b, y);
+        for (let yy = Math.max(0, y - 1); yy <= Math.min(h - 1, y + 1); yy++) {
+          for (
+            let j = yy * w + Math.max(0, x - 1), end = yy * w + Math.min(w - 1, x + 1);
+            j <= end;
+            j++
+          ) {
+            if (mask[j]) {
+              mask[j] = 0;
+              todo[n++] = j;
+            }
+          }
+        }
+      }
+      if (n >= minPixels)
+        found.push({ l, r, t, b, w: r - l + 1, h: b - t + 1, pixels: todo.slice(0, n) });
+    }
+    return found;
+  }
+  function quantile(values, percentile) {
+    const freq = new Uint32Array(256);
+    for (const v of values) freq[v]++;
+    let n = Math.ceil(values.length * percentile);
+    for (let i = 0; i < 256; i++) {
+      n -= freq[i];
+      if (n <= 0) return i;
+    }
+    return 255;
+  }
+  // Min-area rectangle of the outer silhouette. A horizontal run contributes
+  // only its end points, so the angle search stays small on large photos.
+  function rectangle(blob, w) {
+    const left = new Int32Array(blob.h).fill(w),
+      right = new Int32Array(blob.h).fill(-1);
+    for (const p of blob.pixels) {
+      const x = p % w,
+        y = ((p / w) | 0) - blob.t;
+      left[y] = Math.min(left[y], x);
+      right[y] = Math.max(right[y], x);
+    }
+    let box = null;
+    for (let deg = -32; deg <= 32; deg++) {
+      const a = (deg * Math.PI) / 180,
+        co = Math.cos(a),
+        si = Math.sin(a);
+      let l = Infinity,
+        r = -Infinity,
+        t = Infinity,
+        b = -Infinity;
+      for (let i = 0; i < blob.h; i++) {
+        if (right[i] < 0) continue;
+        const y = i + blob.t;
+        l = Math.min(l, left[i] * co + y * si);
+        r = Math.max(r, right[i] * co + y * si);
+        t = Math.min(t, y * co - (si > 0 ? right[i] : left[i]) * si);
+        b = Math.max(b, y * co - (si > 0 ? left[i] : right[i]) * si);
+      }
+      const area = (r - l) * (b - t);
+      if (!box || area < box.area)
+        box = {
+          l,
+          r,
+          t,
+          b,
+          co,
+          si,
+          area,
+          w: r - l,
+          h: b - t,
+          cx: ((l + r) * co - (t + b) * si) / 2,
+          cy: ((l + r) * si + (t + b) * co) / 2,
+        };
+    }
+    return box;
+  }
+  function findCards(img) {
+    const { data, width: w, height: h } = img,
+      light = new Uint8Array(w * h);
+    for (let i = 0; i < light.length; i++) {
+      const j = i * 4;
+      light[i] = Math.min(data[j], data[j + 1], data[j + 2]);
+    }
+    const white = quantile(light, 0.955);
+    if (white < 90) return [];
+    for (const pct of [0.71, 0.57, 0.83]) {
+      const mask = light.map((x) => +(x > white * pct));
+      const blobs = components(mask, w, h, Math.max(w * h * 0.012, 400));
+      const boxes = blobs
+        .filter((z) => z.w > w * 0.08 && z.h > h * 0.1 && z.w < w * 0.56 && z.h > 75)
+        .map((z) => ({ ...rectangle(z, w), points: z.pixels.length }))
+        .filter((b) => b.w / b.h > 0.48 && b.w / b.h < 0.93 && b.points / b.area > 0.26)
+        .sort((a, b) => a.cx - b.cx);
+      if (boxes.length !== 3) continue;
+      const mid = boxes[1];
+      if (
+        boxes.some((b) => Math.abs(b.cy - mid.cy) > 0.38 * mid.h || Math.abs(b.h - mid.h) > 0.38 * mid.h)
+      )
+        continue;
+      return boxes;
+    }
+    return [];
+  }
+  // Normalize the ink to fixed-size occupancy maps to compare differently
+  // scaled indices. Average several samples per cell, including the margins.
+  const NW = 20,
+    NH = 28;
+  function normalize(mask, w, rect) {
+    const { l, t, w: rw, h: rh } = rect;
+    const arr = new Float32Array(NW * NH);
+    for (let y = 0; y < NH * 2; y++) {
+      const row = (t + Math.min(rh - 1, Math.floor(((y + 0.5) * rh) / (NH * 2)))) * w;
+      for (let x = 0; x < NW * 2; x++) {
+        const col = l + Math.min(rw - 1, Math.floor(((x + 0.5) * rw) / (NW * 2)));
+        if (mask[row + col]) arr[(y >> 1) * NW + (x >> 1)] += 0.25;
+      }
+    }
+    return arr;
+  }
+  function compare(a, b) {
+    let sum = 0,
+      sq = 0;
+    for (let i = 0; i < a.length; i++) {
+      sum += a[i] * b[i];
+      sq += a[i] * a[i] + b[i] * b[i];
+    }
+    return (2 * sum) / (sq || 1);
+  }
+  let fonts = null;
+  function templates() {
+    if (fonts) return fonts;
+    const ranks = [],
+      suits = [];
+    const w = 154,
+      h = 115,
+      c = canvas(w, h),
+      ctx = c.getContext("2d", { willReadFrequently: true });
+    function saveTemplate(list, index, paint) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      paint();
+      ctx.restore();
+      const raw = ctx.getImageData(0, 0, w, h).data,
+        mask = new Uint8Array(w * h);
+      let l = w,
+        t = h,
+        r = 0,
+        b = 0;
+      for (let i = 0; i < w * h; i++)
+        if (raw[i * 4 + 3] > 111) {
+          mask[i] = 1;
+          const x = i % w,
+            y = (i / w) | 0;
+          l = Math.min(l, x);
+          r = Math.max(r, x);
+          t = Math.min(t, y);
+          b = Math.max(b, y);
+        }
+      if (r > l && b > t)
+        list.push({ index, bits: normalize(mask, w, { l, t, w: r - l + 1, h: b - t + 1 }) });
+    }
+    for (const face of [
+      "Arial",
+      "Arial Narrow",
+      "Helvetica Neue",
+      "Times New Roman",
+      "Georgia",
+      "Rockwell",
+      "Baskerville",
+      "Courier New",
+      "Verdana",
+      "serif",
+      "sans-serif",
+    ]) {
+      for (const weight of ["normal", "bold"]) {
+        ctx.font = weight + ' 88px "' + face + '"';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        for (let i = 0; i < 13; i++)
+          saveTemplate(ranks, i, () => ctx.fillText(i === 8 ? "10" : E.RANKS[i], w / 2, h / 2));
+        if (["Arial", "Times New Roman", "Georgia"].includes(face))
+          for (let s = 0; s < 4; s++) {
+            saveTemplate(suits, s, () => ctx.fillText(E.SUIT_SYMBOLS[s] + "\uFE0E", w / 2, h / 2));
+          }
+      }
+    }
+    for (let s = 0; s < 4; s++) {
+      const path = new Path2D(document.querySelector("#s" + s + " path").getAttribute("d"));
+      saveTemplate(suits, s, () => {
+        ctx.scale(3, 3);
+        ctx.fill(path);
+      });
+    }
+    // Common index variations: thin strokes, a flat-topped three, an open
+    // bottom on the A, and a spade with a tiny or disconnected stem.
+    const strokes = {
+      1: "M12 17 L12 8 H58 L33 43 C72 40 71 88 43 94 Q21 98 10 83",
+      3: "M59 8 H19 L15 46 C72 15 79 99 35 95 Q18 95 10 82",
+      4: "M58 15 Q45 2 28 13 C6 26 5 93 35 94 C72 98 73 39 40 40 Q20 40 13 60",
+      6: "M36 49 C0 47 6 6 36 7 C67 7 72 46 36 49 C-1 52 5 96 36 95 C70 95 74 52 36 49",
+      7: "M12 87 Q30 105 50 87 C70 67 65 8 36 8 C1 8 2 63 34 63 Q53 63 61 46",
+      12: "M10 95 L35 7 L60 95 M18 71 H53 M4 95 H22 M49 95 H67",
+    };
+    for (const [index, outline] of Object.entries(strokes)) {
+      for (const thickness of [4, 7, 11])
+        saveTemplate(ranks, +index, () => {
+          ctx.lineWidth = thickness;
+          ctx.lineJoin = "round";
+          ctx.stroke(new Path2D(outline));
+        });
+    }
+    saveTemplate(suits, 0, () =>
+      ctx.fill(new Path2D("M48 4C40 23 6 48 6 70Q9 103 48 87Q87 103 90 70C90 48 56 23 48 4Z")),
+    );
+    fonts = { ranks, suits };
+    return fonts;
+  }
+  function match(bits, list, allowed) {
+    const scores = new Map();
+    for (const shape of list) {
+      const k = shape.index;
+      if (allowed && !allowed.includes(k)) continue;
+      const score = compare(shape.bits, bits);
+      if (!scores.has(k) || scores.get(k) < score) scores.set(k, score);
+    }
+    const order = [...scores].sort((a, b) => b[1] - a[1]);
+    return { index: order[0][0], score: order[0][1], margin: order[0][1] - order[1][1] };
+  }
+  function cavities(mask, width, rect) {
+    const { l, t, w, h } = rect,
+      bg = new Uint8Array(w * h),
+      holes = [];
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) bg[y * w + x] = 1 - mask[(y + t) * width + x + l];
+    for (const part of components(bg, w, h, Math.max(5, w * h * 0.04))) {
+      if (part.l > 0 && part.r < w - 1 && part.t > 0 && part.b < h - 1)
+        holes.push((part.t + part.b) / (2 * h));
+    }
+    return holes;
+  }
+  function readCorner(img, box, opposite) {
+    const { data, width, height } = img,
+      { l, t, r, b, co, si } = box;
+    const w = 72,
+      h = 143;
+    const bright = new Uint8Array(w * h),
+      redness = new Int16Array(w * h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const u = opposite ? r - ((x + 2) * box.w) / 240 : l + ((x + 2) * box.w) / 240;
+        const v = opposite ? b - ((y + 2) * box.h) / 336 : t + ((y + 2) * box.h) / 336;
+        const sx = Math.round(u * co - v * si),
+          sy = Math.round(u * si + v * co);
+        if (sx < 0 || sy < 0 || sx >= width || sy >= height) continue;
+        const k = 4 * (sy * width + sx);
+        bright[y * w + x] = data[k + 1];
+        redness[y * w + x] = data[k] - data[k + 1];
+      }
+    const paper = quantile(bright, 0.82),
+      cutoff = paper * 0.63;
+    const mask = bright.map((v) => +(v < cutoff));
+    const parts = components(mask.slice(), w, h, 22)
+      .filter((c) => c.l > 0 && c.t > 0 && c.r < w - 1 && c.b < h - 1 && c.w >= 4 && c.h > 8)
+      .sort((a, b) => a.t - b.t || a.l - b.l);
+    const first = parts.find((c) => c.t < 40 && c.l < 40 && c.h >= 15 && c.h < 75);
+    if (!first) return null;
+    const top = parts.filter(
+      (c) =>
+        Math.abs(c.t - first.t) < first.h * 0.27 &&
+        Math.abs(c.b - first.b) < first.h * 0.3 &&
+        c.l < first.r + 12 &&
+        c.r > first.l - 12,
+    );
+    const rl = Math.min(...top.map((c) => c.l)),
+      rr = Math.max(...top.map((c) => c.r));
+    const rt = Math.min(...top.map((c) => c.t)),
+      rb = Math.max(...top.map((c) => c.b));
+    if (rl > 27 || rr - rl < 7) return null;
+    const suitPart = parts.find(
+      (c) =>
+        c.t > rb &&
+        c.t - rb < first.h * 0.92 &&
+        Math.abs(c.r + c.l - rl - rr) < first.h * 0.65 &&
+        c.h > first.h * 0.32 &&
+        c.h < first.h * 1.65,
+    );
+    if (!suitPart) return null;
+    let red = 0;
+    for (const i of suitPart.pixels) red += redness[i];
+    const isRed = red / suitPart.pixels.length > paper * 0.16;
+    const lib = templates();
+    const suit = match(normalize(mask, w, suitPart), lib.suits, isRed ? [1, 2] : [0, 3]);
+    const rect = { l: rl, t: rt, w: rr - rl + 1, h: rb - rt + 1 };
+    const shape = normalize(mask, w, rect);
+    const holes = cavities(mask, w, rect);
+    const rank = match(shape, lib.ranks);
+    if (holes.length === 1 && [1, 3, 4, 7].includes(rank.index)) {
+      if (holes[0] > 0.58) rank.index = 4;
+      if (holes[0] < 0.4) rank.index = 7;
+    }
+    if (holes.length === 2 && [4, 6, 7].includes(rank.index)) rank.index = 6;
+    if (holes.length === 1 && rank.index === 11) rank.index = 12;
+    // An enclosed lower loop distinguishes 6 from an open 5. A top loop
+    // distinguishes 9. Reject uncertain readings before comparing corners.
+    const loopSupportsRank =
+      holes.length === 1 &&
+      ((rank.index === 4 && holes[0] > 0.58) || (rank.index === 7 && holes[0] < 0.4));
+    if (rank.score < 0.59 || (rank.index === 11 && rank.score < 0.68)) return null;
+    if (suit.score < (isRed ? 0.78 : 0.89) || suit.margin < (suit.score > 0.94 ? 0.012 : 0.018))
+      return null;
+    if (!loopSupportsRank && rank.margin < 0.021) return null;
+    return rank.index * 4 + suit.index;
+  }
+  function read(image) {
+    const iw = image.naturalWidth || image.width,
+      ih = image.naturalHeight || image.height;
+    const scale = Math.min(1, 1400 / Math.max(iw, ih));
+    const preview = canvas(Math.max(1, Math.round(iw * scale)), Math.max(1, Math.round(ih * scale)));
+    const ctx = preview.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(image, 0, 0, preview.width, preview.height);
+    const raw = ctx.getImageData(0, 0, preview.width, preview.height);
+    const boxes = findCards(raw);
+    const cards = boxes.map((b) => {
+      const first = readCorner(raw, b, false),
+        second = readCorner(raw, b, true);
+      if (first !== null && second !== null && first !== second) return null;
+      return first ?? second;
+    });
+    return { cards, preview };
+  }
+  // This is a test scene. It goes through exactly the same image pipeline as a photo.
+  function example() {
+    const c = canvas(1000, 480),
+      ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, c.width, c.height);
+    g.addColorStop(0, "#156651");
+    g.addColorStop(1, "#0a332c");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, c.width, c.height);
+    ["Qs", "Jh", "Td"].forEach((text, i) => {
+      const label = text[0] === "T" ? "10" : text[0],
+        s = E.SUITS.indexOf(text[1]);
+      ctx.save();
+      ctx.translate(186 + i * 314, 239 + (i % 2) * 6);
+      ctx.rotate([-0.055, 0.026, 0.063][i]);
+      ctx.shadowColor = "#0019128c";
+      ctx.shadowBlur = 13;
+      ctx.shadowOffsetY = 7;
+      ctx.fillStyle = "#fcfbf3";
+      ctx.beginPath();
+      ctx.roundRect(-128, -179, 256, 358, 13);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.fillStyle = s === 1 || s === 2 ? "#ba2030" : "#161c26";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let side = 0; side < 2; side++) {
+        ctx.font = "bold 46px Georgia,serif";
+        ctx.fillText(label, -97, -144, 49);
+        ctx.font = "37px Arial";
+        ctx.fillText(E.SUIT_SYMBOLS[s] + "\uFE0E", -97, -102);
+        ctx.rotate(Math.PI);
+      }
+      ctx.font = "120px Georgia";
+      ctx.fillText(E.SUIT_SYMBOLS[s] + "\uFE0E", 0, 0);
+      ctx.restore();
+    });
+    return c;
+  }
+  return { read, example };
+})();
+</script>
+  <script>(() => {
+  "use strict";
+  const E = window.HoldemEngine;
+  const $ = (id) => document.getElementById(id);
+  const icon = (name, cls = "icon") =>
+    `<svg aria-hidden="true" class="${cls}"><use href="#${name}"/></svg>`;
+  const pip = (s) => icon("s" + s, "pip");
+  const names = ["黑桃", "红桃", "方块", "梅花"];
+  const slots = ["手牌 1", "手牌 2", "翻牌 1", "翻牌 2", "翻牌 3", "转牌", "河牌"];
+  const ranks = Array.from({ length: 13 }, (_, i) => 12 - i);
+  const rank = (r) => (r === 8 ? "10" : E.RANKS[r]);
+  const describe = (c) => names[c & 3] + rank(c >> 2);
+  const cardHTML = (c) => rank(c >> 2) + pip(c & 3);
+  const posNames = {
+    BTN: "庄位",
+    CO: "关煞",
+    SB: "小盲",
+    BB: "大盲",
+    UTG: "枪口",
+    HJ: "劫位",
+    MP: "中位",
+  };
+  const styleNames = { tight: "紧", normal: "常规", loose: "松" };
+  const ratios = [
+    [0, "过牌"],
+    [0.33, "⅓ 池"],
+    [0.5, "半池"],
+    [0.67, "⅔ 池"],
+    [1, "满池"],
+    [1.5, "1.5 倍"],
+    [2, "2 倍"],
+  ];
+  const situations = [
+    ["unopened", "无人加注"],
+    ["raise", "有人加注"],
+    ["3bet", "3-Bet"],
+  ];
+  const verdict = { fold: "弃牌", caution: "谨慎", raise: "加注", call: "跟注", check: "过牌" };
+  const pct = (n) => (100 * n).toFixed(1) + "%";
+  const makeHand = () => ({ cards: Array(7).fill(null), preflopFacing: "unopened", betRatio: 0.5 });
+  const defaults = {
+    position: "BTN",
+    tableSize: 5,
+    activeOpponents: 1,
+    oppStyle: "normal",
+    tiltBrake: false,
+    rotate: false,
+    mode: matchMedia("(max-height: 700px) and (max-width: 520px)").matches ? "swipe" : "tap",
+  };
+  const key = "holdem.quick.preview.v1";
+  const config = { ...defaults };
+  try {
+    const stored = JSON.parse(localStorage.getItem(key) || "{}");
+    for (const k of Object.keys(defaults))
+      if (typeof stored[k] === typeof defaults[k]) config[k] = stored[k];
+  } catch {}
+  function normalize() {
+    if (!Number.isInteger(config.tableSize) || config.tableSize < 2 || config.tableSize > 9)
+      config.tableSize = 5;
+    if (!E.positionsForTableSize(config.tableSize).includes(config.position)) config.position = "BTN";
+    if (!Number.isInteger(config.activeOpponents) || config.activeOpponents < 1)
+      config.activeOpponents = 1;
+    config.activeOpponents = Math.min(config.activeOpponents, config.tableSize - 1);
+    if (!["tight", "normal", "loose"].includes(config.oppStyle)) config.oppStyle = "normal";
+    if (config.mode !== "swipe") config.mode = "tap";
+  }
+  normalize();
+  function save() {
+    normalize();
+    try {
+      localStorage.setItem(key, JSON.stringify(config));
+    } catch {}
+  }
+  let hand = makeHand(),
+    undoStack = [],
+    editing = -1,
+    masked = false,
+    pending = null;
+  let analysis = null,
+    toastTimer = 0,
+    drag = null;
+  function toast(msg) {
+    clearTimeout(toastTimer);
+    $("toast").textContent = msg;
+    $("toast").hidden = false;
+    toastTimer = setTimeout(() => ($("toast").hidden = true), 1450);
+  }
+  const target = () => (editing >= 0 ? editing : hand.cards.indexOf(null));
+  const countBoard = () => hand.cards.slice(2).filter((c) => c !== null).length;
+  const holeReady = () => hand.cards[0] !== null && hand.cards[1] !== null;
+  function checkpoint(reset = false) {
+    undoStack.push({
+      hand: { ...hand, cards: [...hand.cards] },
+      position: reset ? config.position : null,
+      tableSize: config.tableSize,
+    });
+    if (undoStack.length > 30) undoStack.shift();
+  }
+  function cancelSelection() {
+    pending = null;
+    editing = -1;
+    drag = null;
+  }
+  function place(c) {
+    const i = target();
+    if (i < 0) return;
+    if (hand.cards.includes(c)) {
+      toast("这张牌已在桌上");
+      renderPicker();
+      return;
+    }
+    checkpoint();
+    hand.cards[i] = c;
+    cancelSelection();
+    render();
+  }
+  function undo() {
+    if (pending !== null || editing >= 0) {
+      cancelSelection();
+      render();
+      return;
+    }
+    const saved = undoStack.pop();
+    if (!saved) return;
+    hand = saved.hand;
+    if (saved.position && saved.tableSize === config.tableSize) config.position = saved.position;
+    save();
+    cancelSelection();
+    render();
+  }
+  function nextHand() {
+    if (!hand.cards.some((c) => c !== null)) {
+      cancelSelection();
+      render();
+      return;
+    }
+    checkpoint(true);
+    if (config.rotate && config.tableSize <= 7) {
+      const seats = E.positionsForTableSize(config.tableSize);
+      config.position = seats[(seats.indexOf(config.position) + seats.length - 1) % seats.length];
+      save();
+    }
+    hand = makeHand();
+    cancelSelection();
+    render();
+  }
+  function init() {
+    for (let i = 0; i < slots.length; i++) {
+      const el = document.createElement("button");
+      el.id = "slot" + i;
+      el.addEventListener("click", () => {
+        if (hand.cards[i] === null) return;
+        if (masked && i < 2) {
+          masked = false;
+          render();
+          return;
+        }
+        editing = editing === i ? -1 : i;
+        pending = null;
+        render();
+      });
+      $(i < 2 ? "hole" : "board").append(el);
+    }
+    $("tap").innerHTML = names
+      .map(
+        (name, s) => `<div class="bank" data-suit="${s}" role="group" aria-label="${name}">
+      <div aria-hidden="true" class="chip">${pip(s)}</div><div class="bankRows">${ranks
+        .map((r) => {
+          const c = 4 * r + s;
+          return `<button class="key" data-card="${c}" aria-label="${describe(c)}">${rank(r)}</button>`;
+        })
+        .join("")}</div></div>`,
+      )
+      .join("");
+    $("tap").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-card]");
+      if (btn && !btn.disabled) place(+btn.dataset.card);
+    });
+    $("fresh").onclick = nextHand;
+    $("undo").onclick = undo;
+    $("privacy").onclick = () => {
+      masked = !masked;
+      cancelSelection();
+      render();
+    };
+    $("settings").onclick = $("table").onclick = showSettings;
+    $("photo").onclick = showPhoto;
+    document.querySelectorAll("[data-mode]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          config.mode = b.dataset.mode;
+          pending = null;
+          drag = null;
+          save();
+          drawReadout();
+          renderPicker();
+        }),
+    );
+    $("closeSheet").onclick = () => $("sheet").close();
+    $("sheet").addEventListener("click", (e) => {
+      if (e.target !== $("sheet")) return;
+      const r = e.target.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        e.target.close();
+    });
+    $("sheet").addEventListener("close", () => {
+      photoToken++;
+      $("content").replaceChildren();
+    });
+    $("shoot").onchange = $("album").onchange = readPhoto;
+    initSwipe();
+    document.addEventListener("keydown", (e) => {
+      if ($("sheet").open || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      if (e.key === "Escape") {
+        cancelSelection();
+        render();
+      }
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        undo();
+      }
+    });
+    render();
+  }
+  function drawCards() {
+    const to = target();
+    $("privacy").innerHTML = "手牌 " + icon(masked ? "hidden" : "eye");
+    $("privacy").setAttribute("aria-label", masked ? "显示手牌与分析" : "隐藏手牌与分析");
+    hand.cards.forEach((c, i) => {
+      const el = $("slot" + i);
+      const hide = masked && i < 2;
+      el.removeAttribute("data-suit");
+      el.className = "slot";
+      el.disabled = c === null;
+      let name = slots[i];
+      if (c !== null && !hide) {
+        el.classList.add("filled");
+        el.dataset.suit = c & 3;
+        el.innerHTML = cardHTML(c);
+        name += " " + describe(c) + "，点按换牌";
+      } else if (i === to) {
+        el.classList.add("current");
+        el.innerHTML = icon("plus");
+        name += "，待选";
+      } else if (i < 2) {
+        el.classList.add("back");
+        el.innerHTML = icon("mark", "backLogo");
+        name += hide ? "，已隐藏" : "，空";
+      } else {
+        el.innerHTML = "";
+        name += "，空";
+      }
+      if (i === editing) el.classList.add("changing");
+      el.setAttribute("aria-label", name);
+    });
+    const n = countBoard();
+    $("photo").innerHTML = icon("camera") + (n >= 3 ? "重拍翻牌" : "拍翻牌");
+    $("street").textContent = ["翻前", "翻牌 1/3", "翻牌 2/3", "翻牌", "转牌", "河牌"][n];
+    $("players").textContent = config.tableSize + " 人桌";
+    $("settings").classList.toggle("on", config.tiltBrake);
+    $("settings").setAttribute("aria-label", "牌桌设置" + (config.tiltBrake ? "，上头刹车已开启" : ""));
+  }
+  function renderPicker() {
+    const to = target();
+    const done = to === -1;
+    const swipe = config.mode === "swipe";
+    $("tap").hidden = swipe;
+    $("swipe").hidden = !swipe;
+    const review = done && !masked && !!analysis;
+    $("tap").classList.toggle("behind", review);
+    $("swipe").classList.toggle("behind", review);
+    $("river").hidden = !review;
+    if (review) renderRiver();
+    document
+      .querySelectorAll("[data-mode]")
+      .forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === config.mode));
+    $("undo").disabled = undoStack.length === 0 && editing === -1 && pending === null;
+    $("hint").textContent = editing >= 0 ? "换" + slots[to] : done ? "点牌可修改" : "选" + slots[to];
+    $("undo").lastChild.textContent = editing >= 0 || pending !== null ? "取消" : "撤销";
+    for (const btn of $("tap").querySelectorAll("[data-card]")) {
+      const c = +btn.dataset.card,
+        used = hand.cards.includes(c);
+      const secret = masked && hand.cards.slice(0, 2).includes(c);
+      btn.disabled = (used && !secret) || done;
+      const face = used && !secret ? "used" : "available";
+      if (btn.dataset.state !== face) {
+        btn.dataset.state = face;
+        btn.innerHTML = used && !secret ? icon("tick") : rank(c >> 2);
+      }
+      btn.setAttribute("aria-label", describe(c) + (used && !secret ? "，已选" : ""));
+    }
+    const hasRank = pending !== null;
+    for (const b of $("ranks").querySelectorAll("[data-rank]")) {
+      const r = +b.dataset.rank;
+      b.disabled = done || (!masked && [0, 1, 2, 3].every((s) => hand.cards.includes(4 * r + s)));
+      b.classList.toggle("highlight", pending === r);
+    }
+    $("cancelRank").disabled = !hasRank;
+    for (const b of $("directions").children) {
+      b.classList.remove("highlight");
+      b.disabled = done || (hasRank && !masked && hand.cards.includes(4 * pending + +b.dataset.suit));
+    }
+    $("swipeHelp").textContent = done
+      ? "点上方任意一张牌可替换"
+      : hasRank
+        ? "已选 " + rank(pending) + "，再点上方花色"
+        : "按住点数，向花色方向滑动后松手";
+  }
+  // At the river, use the space left by the inactive keyboard for a hand review.
+  function renderRiver() {
+    let best = null,
+      score = -1;
+    for (let a = 0; a < 6; a++)
+      for (let b = a + 1; b < 7; b++) {
+        const five = hand.cards.filter((_, i) => i !== a && i !== b);
+        const candidate = E.eval5to7(Int32Array.from(five), 5);
+        if (candidate > score) {
+          score = candidate;
+          best = five;
+        }
+      }
+    best.sort((a, b) => b - a);
+    const holes = best.filter((c) => hand.cards.slice(0, 2).includes(c)).length;
+    const source = holes === 0 ? "公共牌已组成最佳牌型" : "使用 " + holes + " 张手牌";
+    $("river").innerHTML =
+      `<div class="riverTitle"><span>最佳五张</span><strong>${analysis.handName}</strong></div>
+      <div class="bestFive">${best.map((c) => `<span class="sampleCard" aria-label="${describe(c)}" data-suit="${c & 3}">${cardHTML(c)}</span>`).join("")}</div>
+      <p>${source}</p>
+      <div class="riverNote">对 ${config.activeOpponents} 位${styleNames[config.oppStyle]}对手 · 2,800 次模拟</div>
+      <button id="riverDetail" class="secondary">查看分析 ${icon("right", "icon tiny")}</button>`;
+    $("riverDetail").onclick = showAnalysis;
+  }
+  function drawSituation() {
+    const after = countBoard() >= 3;
+    const options = after ? ratios.filter(([n]) => [0, 0.33, 0.5, 1].includes(n)) : situations;
+    if (after && !options.some(([n]) => n === hand.betRatio))
+      options[3] = ratios.find(([n]) => n === hand.betRatio);
+    const prop = after ? "betRatio" : "preflopFacing";
+    const title = after
+      ? config.activeOpponents + " 位对手"
+      : posNames[config.position] + " " + config.position;
+    $("situation").innerHTML =
+      `<button class="position" id="position">${title}${icon("down", "icon tiny")}</button>
+      <div class="segment" role="group" aria-label="${after ? "对手下注" : "翻前局面"}">${options
+        .map(
+          ([v, t], i) => `<button data-option="${i}" aria-pressed="${hand[prop] === v}">${t}</button>`,
+        )
+        .join("")}</div>`;
+    $("position").onclick = showSettings;
+    $("situation")
+      .querySelectorAll("[data-option]")
+      .forEach(
+        (b) =>
+          (b.onclick = () => {
+            hand[prop] = options[+b.dataset.option][0];
+            render();
+          }),
+      );
+  }
+  function drawReadout() {
+    const n = countBoard(),
+      out = $("readout");
+    const status = (title, detail, action = "", id = "example") => {
+      out.innerHTML = `<div class="emptyResult"><div class="readoutLead">${icon(masked ? "hidden" : "cards")}<div><b>${title}</b><small>${detail}</small></div></div>
+        ${action ? `<button class="try" id="${id}">${action} ${icon("right", "icon tiny")}</button>` : ""}</div>`;
+    };
+    analysis = null;
+    if (masked) {
+      status("手牌和分析已隐藏", "再点一次小眼睛即可显示", "显示", "unmask");
+      $("unmask").onclick = () => {
+        masked = false;
+        render();
+      };
+      return;
+    }
+    if (!holeReady()) {
+      const first = hand.cards[0] === null;
+      status(
+        first ? "先选两张手牌" : "再选一张手牌",
+        config.mode === "tap" ? "找到花色，点一下对应的点数" : "从点数滑向花色，也可以分两次点",
+        first && n === 0 ? "试一手" : "",
+      );
+      if ($("example"))
+        $("example").onclick = () => {
+          checkpoint();
+          hand.cards = ["As", "Kh", "Qs", "Jc", "Td"].map(E.cardFromStr).concat([null, null]);
+          cancelSelection();
+          render();
+        };
+      return;
+    }
+    if (n === 1 || n === 2) {
+      status("还差 " + (3 - n) + " 张翻牌", "三张公共牌选齐后更新估算");
+      return;
+    }
+    const hole = hand.cards.slice(0, 2),
+      board = hand.cards.slice(2, 2 + n);
+    // Keep Monte Carlo stable across cosmetic re-renders.
+    const res = (analysis = E.analyzeSpot({
+      ...config,
+      preflopFacing: hand.preflopFacing,
+      betRatio: hand.betRatio,
+      hole,
+      board,
+      sims: 2800,
+      seed: 596239,
+    }));
+    const price =
+      n === 0
+        ? "前 " + Math.max(1, Math.round(100 * res.preflopPct)) + "%"
+        : res.potOdds === 0
+          ? "免费"
+          : pct(res.potOdds);
+    let tip = verdict[res.verdict];
+    if (n > 0 && !hand.betRatio)
+      tip = { raise: "下注", call: "控池", check: "过牌", caution: "谨慎" }[res.verdict] || tip;
+    const note = res.brakeTriggered
+      ? "刹车提醒"
+      : config.tiltBrake
+        ? "刹车已开"
+        : n === 0
+          ? res.preflopTier.split(" ").at(-1)
+          : styleNames[config.oppStyle] + "对手";
+    out.innerHTML = `<button class="results" id="details">
+       <span class="metric mainMetric"><small>估算胜率</small><b>${pct(res.equity)}</b></span>
+       <span class="summary"><b>${res.handName} · ${tip}</b><small>${note} · 对 ${config.activeOpponents} 人</small></span>
+       <span class="metric"><small>${n === 0 ? "起手排名" : "回本线"}</small><b>${price}</b></span>${icon("right")}</button>`;
+    $("details").onclick = showAnalysis;
+  }
+  function render() {
+    drawCards();
+    drawSituation();
+    drawReadout();
+    renderPicker();
+  }
+
+  function initSwipe() {
+    $("directions").innerHTML = names
+      .map(
+        (name, s) =>
+          `<button aria-label="${name}，向${"上右下左"[s]}滑" class="key" data-suit="${s}">${"↑→↓←"[s]}${pip(s)}</button>`,
+      )
+      .join("");
+    $("ranks").innerHTML =
+      ranks.map((r) => `<button class="key" data-rank="${r}">${rank(r)}</button>`).join("") +
+      '<button class="key cancel" id="cancelRank">取消点数</button>';
+    $("cancelRank").onclick = () => {
+      pending = null;
+      renderPicker();
+    };
+    for (const b of $("directions").children)
+      b.onclick = () => {
+        if (pending !== null) place(4 * pending + +b.dataset.suit);
+        else toast("先选点数，再选花色");
+      };
+    for (const b of $("ranks").querySelectorAll("[data-rank]")) {
+      b.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || drag) return;
+        b.setPointerCapture(e.pointerId);
+        drag = { id: e.pointerId, r: +b.dataset.rank, x: e.clientX, y: e.clientY, moved: false, s: -1 };
+        pending = null;
+        b.classList.add("highlight");
+      });
+      function track(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x,
+          dy = e.clientY - drag.y;
+        const d = Math.hypot(dx, dy);
+        if (d >= 19) drag.moved = true;
+        const s = d < 19 ? -1 : Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 0 : 2) : dx > 0 ? 1 : 3;
+        drag.s = s;
+        for (const el of $("directions").children)
+          el.classList.toggle("highlight", +el.dataset.suit === s);
+        $("swipeHelp").textContent =
+          s < 0
+            ? drag.moved
+              ? "松开取消"
+              : "向花色方向滑动"
+            : describe(drag.r * 4 + s) + " · 松开选牌";
+      }
+      b.addEventListener("pointermove", track);
+      b.addEventListener("pointerup", (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        track(e);
+        const { r, moved, s } = drag;
+        drag = null;
+        if (s >= 0) {
+          const c = 4 * r + s;
+          if (hand.cards.includes(c)) {
+            toast("重复牌，已保留原记录");
+            renderPicker();
+          } else place(c);
+        } else {
+          pending = moved ? null : r;
+          renderPicker();
+        }
+      });
+      const abort = (e) => {
+        if (drag?.id === e.pointerId) {
+          drag = null;
+          renderPicker();
+        }
+      };
+      b.addEventListener("pointercancel", abort);
+      b.addEventListener("lostpointercapture", abort);
+      b.onclick = (e) => {
+        if (e.detail === 0) {
+          pending = +b.dataset.rank;
+          renderPicker();
+        }
+      };
+    }
+  }
+
+  function sheet(title, html) {
+    $("sheetTitle").textContent = title;
+    $("content").innerHTML = html;
+    if (!$("sheet").open) $("sheet").showModal();
+    $("sheet").scrollTop = 0;
+  }
+  function showSettings() {
+    const after = countBoard() >= 3;
+    function row(label, prop, options, value) {
+      return `<div class="settingRow"><label for="${prop}">${label}</label><select id="${prop}">${options.map(([k, v]) => `<option value="${k}"${k === value ? " selected" : ""}>${v}</option>`).join("")}</select></div>`;
+    }
+    const toggle = (k, label, help) =>
+      `<label class="settingRow">${label}<input type="checkbox" id="${k}" ${config[k] ? "checked" : ""}></label><p class="help">${help}</p>`;
+    const numbered = (n, unit) => Array.from({ length: n }, (_, i) => [i + 1, i + 1 + " " + unit]);
+    sheet(
+      "牌桌设置",
+      row("本桌人数", "tableSize", numbered(9, "人").slice(1), config.tableSize) +
+        row(
+          "我的位置",
+          "positionChoice",
+          E.positionsForTableSize(config.tableSize).map((k) => [k, posNames[k] + " " + k]),
+          config.position,
+        ) +
+        row(
+          "在池对手",
+          "activeOpponents",
+          numbered(config.tableSize - 1, "人"),
+          config.activeOpponents,
+        ) +
+        row("对手风格", "oppStyle", Object.entries(styleNames), config.oppStyle) +
+        (after ? row("对手下注", "betRatio", ratios, hand.betRatio) : "") +
+        (config.tableSize <= 7
+          ? toggle("rotate", "下一手自动换位", "每点一次下一手，位置移动一席。漏记一手时可手动校准。")
+          : '<p class="help">8–9 人桌按原引擎的 7 类位置选择，需手动换位。</p>') +
+        toggle("tiltBrake", "上头刹车", "沿用原有规则，收紧翻前范围和翻后跟注条件。") +
+        '<button id="done" class="primary full">完成</button>',
+    );
+    for (const k of [
+      "tableSize",
+      "positionChoice",
+      "activeOpponents",
+      "oppStyle",
+      "rotate",
+      "tiltBrake",
+      "betRatio",
+    ]) {
+      if (!$(k)) continue;
+      $(k).onchange = (e) => {
+        if (k === "betRatio") hand.betRatio = +e.target.value;
+        else if (k === "positionChoice") config.position = e.target.value;
+        else
+          config[k] =
+            typeof defaults[k] === "boolean"
+              ? e.target.checked
+              : typeof defaults[k] === "number"
+                ? +e.target.value
+                : e.target.value;
+        save();
+        render();
+        if (k === "tableSize") showSettings();
+      };
+    }
+    $("done").onclick = () => $("sheet").close();
+  }
+  function showAnalysis() {
+    const r = analysis;
+    if (!r) return;
+    sheet(
+      "本手估算",
+      `<div class="detailLine"><b>${r.handName}</b><strong>${pct(r.equity)}</strong></div>
+      <p class="help">${config.tableSize} 人桌 · ${config.position} · 对 ${config.activeOpponents} 位${styleNames[config.oppStyle]}对手 · 2,800 次模拟</p>
+      ${r.potOdds ? `<p>回本线 ${pct(r.potOdds)}，含缓冲的参考线 ${pct(r.requiredEquity)}。</p>` : ""}
+      ${r.reasons.map((t) => "<p>" + t.replace(/[🛡⚠️]/gu, "").replaceAll("；", "。").replaceAll("：", "，") + "</p>").join("")}
+      <p class="help">百分比是按对手范围估算的底池份额，平局按比例拆分。行动提示沿用原项目的简化规则。</p>
+      <button class="primary full" id="detailDone">回到牌桌</button>`,
+    );
+    $("detailDone").onclick = () => $("sheet").close();
+  }
+
+  // A photo is never applied before the player has reviewed it.
+  let photoToken = 0;
+  function photoButtons() {
+    return `<div class="photoActions"><button id="library" class="secondary">选照片</button>
+      <button class="primary" id="capture">${icon("camera")}拍三张翻牌</button></div>`;
+  }
+  function wirePhoto() {
+    $("capture").onclick = () => $("shoot").click();
+    $("library").onclick = () => $("album").click();
+  }
+  function showPhoto() {
+    sheet(
+      "拍翻牌 · 试用",
+      `<div class="photoGuide"><div class="guideCards">${[40, 37, 34].map((c) => `<div class="sampleCard" data-suit="${c & 3}">${cardHTML(c)}</div>`).join("")}</div></div>
+      <p>只拍三张公共牌，正上方横排取景。牌与牌之间留空，露出完整牌角，尽量用深色桌面。</p>
+      <p class="help">仅在本机识别，不上传照片。适合白底、红黑花色的扑克牌。花体、反光或遮挡可能识别有误。请先征得同桌同意。</p>
+      ${photoButtons()}<button class="link full" id="sample">用一张模拟照片试试 ${icon("right", "icon tiny")}</button>`,
+    );
+    wirePhoto();
+    $("sample").onclick = () => scan(window.FlopReader.example(), true);
+  }
+  function failPhoto(message) {
+    sheet(
+      "这次没读清",
+      `<p>${message}</p><p class="help">桌面上的牌未改动。可以换张照片，或直接点选。</p>${photoButtons()}
+      <button id="manual" class="link full">回去手选</button>`,
+    );
+    wirePhoto();
+    $("manual").onclick = () => $("sheet").close();
+  }
+  async function readPhoto(e) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !$("sheet").open) return;
+    const token = ++photoToken;
+    const url = URL.createObjectURL(file);
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (token === photoToken && $("sheet").open) scan(image, false);
+    } catch {
+      if (token === photoToken && $("sheet").open)
+        failPhoto("浏览器无法读取这张图片，请换用 JPG 或 PNG。");
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  function scan(image, sample) {
+    const token = ++photoToken;
+    sheet("正在读取牌角", '<p class="help">图片仅在当前页面处理。</p>');
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (token !== photoToken || !$("sheet").open) return;
+        let result;
+        try {
+          result = window.FlopReader.read(image);
+        } catch {
+          failPhoto("图片处理失败，请换张清晰的照片。");
+          return;
+        }
+        if (result.cards.length !== 3) {
+          failPhoto("需要三张分开的白底牌。请只拍翻牌，让三张牌尽量占满画面。");
+          return;
+        }
+        const cards = [...result.cards];
+        const held = new Set(
+          [...hand.cards.slice(0, 2), ...hand.cards.slice(5)].filter((c) => c !== null),
+        );
+        const replacing = countBoard() > 0;
+        const review = () => {
+          const conflicts = cards.map(
+            (c) => c != null && (held.has(c) || cards.filter((k) => k === c).length > 1),
+          );
+          const missing = cards.includes(null),
+            clash = conflicts.some(Boolean);
+          sheet(
+            "核对三张翻牌",
+            `<div id="snapshot"></div>
+          <p class="help">${sample ? "模拟图片 · " : ""}按从左到右的顺序核对，点下方牌面可修改。</p>
+          <div class="detected">${cards.map((c, i) => `<button data-index="${i}" data-suit="${c === null ? 0 : c & 3}" class="sampleCard ${conflicts[i] ? "clash" : ""}" aria-label="修改翻牌 ${i + 1}，${c === null ? "未识别" : describe(c)}">${c === null ? "?" : cardHTML(c)}</button>`).join("")}</div>
+          <p id="scanStatus" class="${clash || missing ? "warn" : "help"}">${clash ? "有重复的牌，请点红框修正。" : missing ? "有牌角不清晰，请点问号补选。" : replacing ? "确认后将替换原翻牌，保留其他牌。" : "确认后填入公共牌区。"}</p>
+          <div class="photoActions"><button id="retry" class="secondary">重选</button>
+          <button id="confirm" class="primary" ${missing || clash ? "disabled" : ""}>确认${replacing ? "替换" : "填入"}</button></div>`,
+          );
+          $("snapshot").append(result.preview);
+          $("retry").onclick = showPhoto;
+          $("confirm").onclick = () => {
+            if (clash || missing) return;
+            checkpoint();
+            hand.cards.splice(2, 3, ...cards);
+            cancelSelection();
+            render();
+            $("sheet").close();
+          };
+          for (const b of $("content").querySelectorAll("[data-index]"))
+            b.onclick = () => {
+              const index = +b.dataset.index;
+              sheet(
+                "修改翻牌 " + (index + 1),
+                '<div class="keypad corrections" id="corrections"></div><button id="back" class="link full">返回核对</button>',
+              );
+              const grid = $("tap").cloneNode(true);
+              $("corrections").append(...grid.children);
+              for (const cell of $("corrections").querySelectorAll("[data-card]")) {
+                const c = +cell.dataset.card;
+                cell.textContent = rank(c >> 2);
+                cell.setAttribute("aria-label", describe(c));
+                cell.disabled = held.has(c) || cards.some((x, i) => i !== index && x === c);
+                cell.onclick = () => {
+                  cards[index] = c;
+                  review();
+                };
+              }
+              $("back").onclick = review;
+            };
+        };
+        review();
+      }),
+    );
+  }
+  init();
+})();
+</script>
+</body>
+</html>
